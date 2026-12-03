@@ -579,15 +579,26 @@
   }
 
   // HM-10 Web Bluetooth 연결
+// HM-10 Web Bluetooth 연결 (아이폰 Bluefy 및 PC/안드로이드 크롬 모두 호환)
+  const FULL_SERVICE_UUID = "0000ffe0-0000-1000-8000-00805f9b34fb";
+  const FULL_CHAR_UUID = "0000ffe1-0000-1000-8000-00805f9b34fb";
+
   async function connectBluetooth() {
     try {
+      if (!navigator.bluetooth) {
+        alert("현재 브라우저가 블루투스를 지원하지 않습니다. 아이폰은 Bluefy 앱으로 열어주세요.");
+        return;
+      }
+
+      // Bluefy 호환을 위해 acceptAllDevices로 전체 BLE 기기 목록 호출
       bleDevice = await navigator.bluetooth.requestDevice({
-        filters: [{ services: [SERVICE_UUID] }],
-        optionalServices: [SERVICE_UUID]
+        acceptAllDevices: true,
+        optionalServices: [FULL_SERVICE_UUID, 0xffe0]
       });
+
       const server = await bleDevice.gatt.connect();
-      const service = await server.getPrimaryService(SERVICE_UUID);
-      const characteristic = await service.getCharacteristic(CHAR_UUID);
+      const service = await server.getPrimaryService(FULL_SERVICE_UUID);
+      const characteristic = await service.getCharacteristic(FULL_CHAR_UUID);
 
       startupCheckDone = false;
       await characteristic.startNotifications();
@@ -612,7 +623,8 @@
         badge.classList.remove("connected");
       });
     } catch (err) {
-      alert("블루투스 연결 실패: " + err.message);
+      const msg = (err && err.message) ? err.message : String(err);
+      alert("블루투스 연결 실패: " + msg);
     }
   }
 
