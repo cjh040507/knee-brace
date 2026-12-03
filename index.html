@@ -360,6 +360,9 @@
   const STRETCH_LIMIT = 5.0;
   // 시험 보행 모드 목표 걸음 수 (15걸음 도달 시 자동 완료)
   const TEST_TARGET_STEPS = 15;
+  // 걸음 인식 각도 기준 (45도 이상 굽힘 -> 20도 이하 펼침)
+  const STEP_FLEX_THRESHOLD = 45;
+  const STEP_EXT_THRESHOLD = 20;
 
   // 상태 변수
   let rawAngle = 0.0;
@@ -400,7 +403,7 @@
   let stepPeaks = [];
   let walkSeconds = 0;
   let walkTimer = null;
-  let walkTotalSpringWork = 0.0; // 보행 모드 중 스프링 누적 총 일량 (J)
+  let walkTotalSpringWork = 0.0;
 
   // BLE 변수
   const FULL_SERVICE_UUID = "0000ffe0-0000-1000-8000-00805f9b34fb";
@@ -693,7 +696,6 @@
         const s = String(walkSeconds % 60).padStart(2, "0");
         document.getElementById("walkTimeDisplay").textContent = `${m}:${s}`;
 
-        // 실시간 평균 보조 일률(W = 총 일량 J / 보행 시간 s) 갱신
         if (walkSeconds > 0) {
           const avgPower = walkTotalSpringWork / walkSeconds;
           document.getElementById("walkAvgPowerDisplay").textContent = `${avgPower.toFixed(2)} W`;
@@ -771,10 +773,10 @@
       if (angleHistory.length > 100) angleHistory.shift();
       drawChart();
 
-      // 신전 속도 및 스프링 보조 일량(J) / 일률(W) 사이클 감지
+      // 신전 속도 및 스프링 보조 일량(J) / 일률(W) 사이클 감지 (45도 이상 -> 20도 이하)
       const now = performance.now();
       if (extCycleState === "IDLE") {
-        if (effectiveFlex >= 35) {
+        if (effectiveFlex >= STEP_FLEX_THRESHOLD) {
           extCycleState = "FLEXED";
           cyclePeakAngle = effectiveFlex;
         }
@@ -790,7 +792,7 @@
         if (effectiveFlex > cyclePeakAngle) {
           extCycleState = "FLEXED";
           cyclePeakAngle = effectiveFlex;
-        } else if (effectiveFlex <= 15) {
+        } else if (effectiveFlex <= STEP_EXT_THRESHOLD) {
           const durationSec = (now - extStartTime) / 1000;
           const deltaDeg = extStartAngle - effectiveFlex;
           if (durationSec > 0.05 && deltaDeg > 10) {
@@ -809,7 +811,6 @@
             lastSpringWork = workRecords.reduce((a, b) => a + b, 0) / workRecords.length;
             lastSpringPower = powerRecords.reduce((a, b) => a + b, 0) / powerRecords.length;
 
-            // 보행 모드에서 쓸 수 있도록 시험 모드 측정 평균값 저장
             localStorage.setItem("savedCalibSpeed", lastMeasuredSpeed);
             localStorage.setItem("savedCalibDuration", lastMeasuredDuration);
             localStorage.setItem("savedCalibWork", lastSpringWork);
@@ -823,13 +824,13 @@
         }
       }
 
-      // 시험 보행 모드 15걸음 카운트 및 완료 알림
+      // 시험 보행 모드 15걸음 카운트 및 완료 알림 (45도 이상 -> 20도 이하)
       if (testStepState === "EXTENDED") {
-        if (effectiveFlex >= 35) {
+        if (effectiveFlex >= STEP_FLEX_THRESHOLD) {
           testStepState = "FLEXED";
         }
       } else if (testStepState === "FLEXED") {
-        if (effectiveFlex <= 15) {
+        if (effectiveFlex <= STEP_EXT_THRESHOLD) {
           testStepCount++;
           document.getElementById("testStepDisplay").textContent = `${testStepCount} / ${TEST_TARGET_STEPS}`;
           testStepState = "EXTENDED";
@@ -849,21 +850,20 @@
       }
     }
 
-    // 보행 모드 걸음 수 검출 + 시험 모드에서 측정한 스프링 보조 일량 실시간 누적
+    // 보행 모드 걸음 수 검출 (45도 이상 -> 20도 이하) + 스프링 보조 일량 실시간 누적
     if (isWalking) {
       if (stepState === "EXTENDED") {
-        if (effectiveFlex >= 35) {
+        if (effectiveFlex >= STEP_FLEX_THRESHOLD) {
           stepState = "FLEXED";
           currentStepPeak = effectiveFlex;
         }
       } else if (stepState === "FLEXED") {
         if (effectiveFlex > currentStepPeak) currentStepPeak = effectiveFlex;
-        if (effectiveFlex <= 15) {
+        if (effectiveFlex <= STEP_EXT_THRESHOLD) {
           stepCount++;
           stepPeaks.push(currentStepPeak);
           const avg = stepPeaks.reduce((a, b) => a + b, 0) / stepPeaks.length;
 
-          // 시험 모드에서 측정된 걸음당 스프링 일량이 있으면 우선 적용, 없으면 해당 걸음 피크 각도로 계산
           const thetaRad = (currentStepPeak * Math.PI) / 180;
           const stepInstantWork = 0.5 * (k * currentStepPeak) * thetaRad;
           const stepWork = lastSpringWork > 0 ? lastSpringWork : stepInstantWork;
