@@ -64,11 +64,13 @@
     .alert-box.success { display: block; background: rgba(16, 185, 129, 0.18); border: 1.5px solid var(--success); color: #6ee7b7; }
 
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
-    .card-title { font-size: 0.9rem; color: var(--muted); font-weight: 600; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .card-title { font-size: 0.9rem; color: var(--muted); font-weight: 600; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 520px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 560px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 400px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
 
     .input-group { display: flex; flex-direction: column; gap: 6px; }
     .input-group label { font-size: 0.8rem; color: var(--muted); }
@@ -222,24 +224,31 @@
     </div>
   </div>
 
-  <!-- 시험 보행 모드 화면 -->
+  <!-- 시험 보행 모드 화면 (15걸음 자동 완료 측정 적용) -->
   <div id="panelTest" class="card">
     <div class="card-title">
-      <span>시험 보행 실시간 파형 & 피크 분석</span>
-      <button id="resetTestBtn" class="btn-outline" style="padding:5px 10px; font-size:0.78rem;">기록 초기화</button>
+      <span>시험 보행 실시간 파형 & 피크 분석 (15걸음 측정)</span>
+      <div style="display:flex; gap:6px;">
+        <button id="testToggleBtn" class="btn-primary" style="padding:5px 12px; font-size:0.78rem;">시험 측정 시작</button>
+        <button id="resetTestBtn" class="btn-outline" style="padding:5px 10px; font-size:0.78rem;">기록 초기화</button>
+      </div>
     </div>
-    <div class="grid-3" style="margin-bottom:12px;">
-      <div class="metric-box">
+    <div class="grid-4" style="margin-bottom:12px;">
+      <div class="metric-box" style="padding:10px;">
+        <div class="metric-label">시험 진행 걸음</div>
+        <div class="metric-val" id="testStepDisplay" style="font-size:1.3rem; color:#fbbf24;">0 / 15</div>
+      </div>
+      <div class="metric-box" style="padding:10px;">
         <div class="metric-label">시험 최대 각도</div>
-        <div class="metric-val" id="testMaxAngle" style="font-size:1.35rem;">0.0°</div>
+        <div class="metric-val" id="testMaxAngle" style="font-size:1.3rem;">0.0°</div>
       </div>
-      <div class="metric-box">
+      <div class="metric-box" style="padding:10px;">
         <div class="metric-label">시험 최대 장력</div>
-        <div class="metric-val" id="testMaxTension" style="font-size:1.35rem;">0.0 N</div>
+        <div class="metric-val" id="testMaxTension" style="font-size:1.3rem;">0.0 N</div>
       </div>
-      <div class="metric-box">
+      <div class="metric-box" style="padding:10px;">
         <div class="metric-label">목표 보조력 달성률</div>
-        <div class="metric-val" id="testAchieveRate" style="font-size:1.35rem;">0%</div>
+        <div class="metric-val" id="testAchieveRate" style="font-size:1.3rem;">0%</div>
       </div>
     </div>
     <canvas id="angleChart" width="660" height="170"></canvas>
@@ -251,7 +260,7 @@
         <div>
           <div style="font-size:0.88rem; font-weight:700; color:#e2e8f0;">⚡ 스프링 보조 일량 & 신전 속도 비교 분석</div>
           <div style="font-size:0.76rem; color:var(--muted); margin-top:2px;">
-            무릎을 40° 이상 굽혔다가 10° 이하로 펼 때의 신전 속도 차이와 스프링이 한 일을 측정합니다.
+            15걸음 시험 측정 동안 무릎을 펴는 신전 속도와 스프링이 한 일을 평균 계산해 보행 모드에 반영합니다.
           </div>
         </div>
         <button id="saveBaselineSpeedBtn" class="btn-outline" style="font-size:0.78rem; padding:7px 10px; white-space:nowrap;">
@@ -266,7 +275,7 @@
           <div class="metric-sub" id="baselineTimeDisplay">소요 시간: -</div>
         </div>
         <div class="metric-box" style="padding:10px;">
-          <div class="metric-label">최근 신전 속도 (스프링 O)</div>
+          <div class="metric-label">측정 평균 신전 속도 (스프링 O)</div>
           <div class="metric-val" id="currentSpeedDisplay" style="font-size:1.25rem; color:#60a5fa;">0.0 °/s</div>
           <div class="metric-sub" id="currentTimeDisplay">소요 시간: 0.00 s</div>
         </div>
@@ -279,12 +288,12 @@
           <div class="metric-sub" id="timeSavedDisplay">시간 단축: -</div>
         </div>
         <div class="metric-box" style="padding:10px;">
-          <div class="metric-label">스프링 보조 일량 (Work)</div>
+          <div class="metric-label">평균 스프링 보조 일량</div>
           <div class="metric-val" id="springWorkDisplay" style="font-size:1.25rem; color:#34d399;">0.00 J</div>
           <div class="metric-sub">1회 신전당 탄성 에너지</div>
         </div>
         <div class="metric-box" style="padding:10px;">
-          <div class="metric-label">스프링 보조 일률 (Power)</div>
+          <div class="metric-label">평균 스프링 보조 일률</div>
           <div class="metric-val" id="springPowerDisplay" style="font-size:1.25rem; color:#a78bfa;">0.00 W</div>
           <div class="metric-sub">단위 시간당 보조 출력</div>
         </div>
@@ -292,27 +301,56 @@
     </div>
   </div>
 
-  <!-- 보행 모드 화면 -->
+  <!-- 보행 모드 화면 (시험 모드 측정값 연동 + 실시간 스프링 누적 일량/일률 표시) -->
   <div id="panelWalk" class="card hidden">
     <div class="card-title">
-      <span>실전 보행 트래킹 (목표: 15걸음 자동 완료)</span>
+      <span>실전 보행 트래킹 & 스프링 실시간 보조 현황</span>
       <div style="display:flex; gap:6px;">
         <button id="walkToggleBtn" class="btn-primary" style="padding:6px 12px; font-size:0.8rem;">보행 측정 시작</button>
         <button id="walkResetBtn" class="btn-outline" style="padding:6px 10px; font-size:0.8rem;">초기화</button>
       </div>
     </div>
-    <div class="grid-3">
+
+    <div class="grid-3" style="margin-bottom:12px;">
       <div class="metric-box">
         <div class="metric-label">누적 걸음 수</div>
-        <div class="metric-val" id="stepCountDisplay" style="color:#fbbf24;">0 / 15 걸음</div>
+        <div class="metric-val" id="stepCountDisplay" style="color:#fbbf24; font-size:1.55rem;">0 걸음</div>
       </div>
       <div class="metric-box">
         <div class="metric-label">보행 시간</div>
-        <div class="metric-val" id="walkTimeDisplay" style="font-size:1.45rem;">00:00</div>
+        <div class="metric-val" id="walkTimeDisplay" style="font-size:1.55rem;">00:00</div>
       </div>
       <div class="metric-box">
         <div class="metric-label">평균 최대 굽힘</div>
-        <div class="metric-val" id="avgFlexDisplay" style="font-size:1.45rem;">0.0°</div>
+        <div class="metric-val" id="avgFlexDisplay" style="font-size:1.55rem;">0.0°</div>
+      </div>
+    </div>
+
+    <!-- 시험 모드에서 측정된 스프링 성능 기반 실시간 보조 작업량 패널 -->
+    <div class="sub-panel" style="margin-top:0;">
+      <div class="sub-panel-header" style="margin-bottom:8px;">
+        <div style="font-size:0.88rem; font-weight:700; color:#34d399;">🔋 실전 보행 중 스프링이 하고 있는 일</div>
+        <span id="walkCalibSourceBadge" style="font-size:0.75rem; color:#94a3b8; background:var(--bg); padding:3px 8px; border-radius:6px; border:1px solid var(--border);">
+          기준: 실시간 각도 적분 계산
+        </span>
+      </div>
+
+      <div class="grid-3">
+        <div class="metric-box" style="padding:10px;">
+          <div class="metric-label">스프링 누적 총 일량</div>
+          <div class="metric-val" id="walkTotalWorkDisplay" style="font-size:1.35rem; color:#34d399;">0.00 J</div>
+          <div class="metric-sub">스프링이 대신 수행한 일</div>
+        </div>
+        <div class="metric-box" style="padding:10px;">
+          <div class="metric-label">실시간 평균 보조 일률</div>
+          <div class="metric-val" id="walkAvgPowerDisplay" style="font-size:1.35rem; color:#a78bfa;">0.00 W</div>
+          <div class="metric-sub">보행 중 연속 보조 출력</div>
+        </div>
+        <div class="metric-box" style="padding:10px;">
+          <div class="metric-label">걸음당 평균 보조 일량</div>
+          <div class="metric-val" id="walkPerStepWorkDisplay" style="font-size:1.35rem; color:#60a5fa;">0.00 J</div>
+          <div class="metric-sub" id="walkSpeedGainSub">시험 모드 측정값 연동</div>
+        </div>
       </div>
     </div>
   </div>
@@ -320,8 +358,8 @@
 <script>
   // 스프링 교체 알림 기준 각도 (5.0도 고정)
   const STRETCH_LIMIT = 5.0;
-  // 목표 측정 걸음 수 (15걸음 도달 시 자동 완료)
-  const TARGET_STEPS = 15;
+  // 시험 보행 모드 목표 걸음 수 (15걸음 도달 시 자동 완료)
+  const TEST_TARGET_STEPS = 15;
 
   // 상태 변수
   let rawAngle = 0.0;
@@ -330,7 +368,10 @@
   let currentTension = 0.0;
   let startupCheckDone = false;
 
-  // 시험 보행 기록
+  // 시험 보행 모드 기록 (15걸음 측정)
+  let isTesting = false;
+  let testStepCount = 0;
+  let testStepState = "EXTENDED";
   let testMaxAngle = 0.0;
   let testMaxTension = 0.0;
   let angleHistory = [];
@@ -340,14 +381,18 @@
   let cyclePeakAngle = 0.0;
   let extStartTime = 0;
   let extStartAngle = 0.0;
-  let lastMeasuredSpeed = 0.0;
-  let lastMeasuredDuration = 0.0;
-  let lastSpringWork = 0.0;
-  let lastSpringPower = 0.0;
+  let speedRecords = [];
+  let durationRecords = [];
+  let workRecords = [];
+  let powerRecords = [];
+  let lastMeasuredSpeed = parseFloat(localStorage.getItem("savedCalibSpeed")) || 0.0;
+  let lastMeasuredDuration = parseFloat(localStorage.getItem("savedCalibDuration")) || 0.0;
+  let lastSpringWork = parseFloat(localStorage.getItem("savedCalibWork")) || 0.0;
+  let lastSpringPower = parseFloat(localStorage.getItem("savedCalibPower")) || 0.0;
   let baselineSpeed = parseFloat(localStorage.getItem("savedBaselineSpeed")) || 0.0;
   let baselineDuration = parseFloat(localStorage.getItem("savedBaselineDuration")) || 0.0;
 
-  // 보행 모드 기록
+  // 보행 모드 기록 (제한 없음 + 스프링 누적 일량 추적)
   let isWalking = false;
   let stepCount = 0;
   let stepState = "EXTENDED";
@@ -355,6 +400,7 @@
   let stepPeaks = [];
   let walkSeconds = 0;
   let walkTimer = null;
+  let walkTotalSpringWork = 0.0; // 보행 모드 중 스프링 누적 총 일량 (J)
 
   // BLE 변수
   const FULL_SERVICE_UUID = "0000ffe0-0000-1000-8000-00805f9b34fb";
@@ -387,14 +433,47 @@
 
   modalBaseVal.textContent = parseFloat(baseSpringBendInput.value).toFixed(1);
 
-  // 저장된 무보조 기준 속도 UI 반영
+  // 저장된 무보조 기준 속도 및 시험 모드 교정값 UI 반영
   function renderBaselineUI() {
     if (baselineSpeed > 0) {
       document.getElementById("baselineSpeedDisplay").textContent = `${baselineSpeed.toFixed(1)} °/s`;
       document.getElementById("baselineSpeedDisplay").style.color = "#e2e8f0";
       document.getElementById("baselineTimeDisplay").textContent = `소요 시간: ${baselineDuration.toFixed(2)} s`;
     }
+    if (lastSpringWork > 0) {
+      updateSpeedComparisonUI();
+      updateWalkCalibrationBadge();
+    }
   }
+
+  function updateWalkCalibrationBadge() {
+    const badge = document.getElementById("walkCalibSourceBadge");
+    const perStepEl = document.getElementById("walkPerStepWorkDisplay");
+    const gainSubEl = document.getElementById("walkSpeedGainSub");
+
+    if (lastSpringWork > 0) {
+      badge.textContent = `기준: 시험 모드 15걸음 측정값 (${lastSpringWork.toFixed(2)} J/걸음)`;
+      badge.style.color = "#34d399";
+      badge.style.borderColor = "#10b981";
+      perStepEl.textContent = `${lastSpringWork.toFixed(2)} J`;
+
+      if (baselineSpeed > 0 && lastMeasuredSpeed > 0) {
+        const gainPct = ((lastMeasuredSpeed - baselineSpeed) / baselineSpeed) * 100;
+        const sign = gainPct >= 0 ? "+" : "";
+        gainSubEl.textContent = `신전 속도 ${sign}${gainPct.toFixed(1)}% 보조 중`;
+        gainSubEl.style.color = "#fbbf24";
+      } else {
+        gainSubEl.textContent = "시험 모드 측정값 연동됨";
+      }
+    } else {
+      badge.textContent = "기준: 실시간 각도 적분 계산";
+      badge.style.color = "#94a3b8";
+      badge.style.borderColor = "#334155";
+      perStepEl.textContent = "0.00 J";
+      gainSubEl.textContent = "시험 모드 먼저 측정 권장";
+    }
+  }
+
   renderBaselineUI();
 
   // 몸무게 기반 목표 보조력 계산
@@ -474,10 +553,7 @@
   document.getElementById("zeroBtn").addEventListener("click", () => {
     zeroOffset = rawAngle;
     localStorage.setItem("savedZeroOffset", zeroOffset);
-    testMaxAngle = 0;
-    testMaxTension = 0;
-    angleHistory = [];
-    extCycleState = "IDLE";
+    resetTestState();
     springAlert.className = "alert-box success";
     springAlert.textContent = `✅ 현재 완전 펼침 위치(원시각 ${rawAngle.toFixed(1)}°)를 0.0° 영점으로 저장했습니다.`;
   });
@@ -494,7 +570,7 @@
   // 무보조 기준 속도 저장 버튼
   document.getElementById("saveBaselineSpeedBtn").addEventListener("click", () => {
     if (lastMeasuredSpeed <= 0) {
-      alert("먼저 스프링을 뺀 상태에서 무릎을 40° 이상 굽혔다 펴서 신전 속도를 1회 이상 측정해 주세요.");
+      alert("먼저 스프링을 뺀 상태에서 시험 보행 측정을 진행해 신전 속도를 측정해 주세요.");
       return;
     }
     baselineSpeed = lastMeasuredSpeed;
@@ -503,6 +579,7 @@
     localStorage.setItem("savedBaselineDuration", baselineDuration);
     renderBaselineUI();
     updateSpeedComparisonUI();
+    updateWalkCalibrationBadge();
 
     springAlert.className = "alert-box success";
     springAlert.textContent = `✅ 무보조(스프링 미사용) 기준 신전 속도(${baselineSpeed.toFixed(1)} °/s)를 저장했습니다. 이제 스프링을 장착하고 비교해 보세요.`;
@@ -545,18 +622,36 @@
     tabTest.classList.remove("active");
     panelWalk.classList.remove("hidden");
     panelTest.classList.add("hidden");
+    updateWalkCalibrationBadge();
   });
 
-  // 시험 보행 초기화
-  document.getElementById("resetTestBtn").addEventListener("click", () => {
+  // 시험 보행 초기화 함수
+  const testToggleBtn = document.getElementById("testToggleBtn");
+  function resetTestState() {
+    isTesting = false;
+    testToggleBtn.textContent = "시험 측정 시작";
+    testToggleBtn.className = "btn-primary";
+    testStepCount = 0;
+    testStepState = "EXTENDED";
     testMaxAngle = 0;
     testMaxTension = 0;
     angleHistory = [];
     extCycleState = "IDLE";
+    speedRecords = [];
+    durationRecords = [];
+    workRecords = [];
+    powerRecords = [];
     lastMeasuredSpeed = 0;
     lastMeasuredDuration = 0;
     lastSpringWork = 0;
     lastSpringPower = 0;
+    localStorage.removeItem("savedCalibSpeed");
+    localStorage.removeItem("savedCalibDuration");
+    localStorage.removeItem("savedCalibWork");
+    localStorage.removeItem("savedCalibPower");
+    updateWalkCalibrationBadge();
+
+    document.getElementById("testStepDisplay").textContent = `0 / ${TEST_TARGET_STEPS}`;
     document.getElementById("testMaxAngle").textContent = "0.0°";
     document.getElementById("testMaxTension").textContent = "0.0 N";
     document.getElementById("testAchieveRate").textContent = "0%";
@@ -567,31 +662,27 @@
     document.getElementById("springWorkDisplay").textContent = "0.00 J";
     document.getElementById("springPowerDisplay").textContent = "0.00 W";
     drawChart();
-  });
-
-  // 보행 측정 리셋 함수
-  function resetWalkState() {
-    isWalking = false;
-    clearInterval(walkTimer);
-    walkToggleBtn.textContent = "보행 측정 시작";
-    walkToggleBtn.className = "btn-primary";
-    stepCount = 0;
-    stepPeaks = [];
-    walkSeconds = 0;
-    stepState = "EXTENDED";
-    document.getElementById("stepCountDisplay").textContent = `0 / ${TARGET_STEPS} 걸음`;
-    document.getElementById("walkTimeDisplay").textContent = "00:00";
-    document.getElementById("avgFlexDisplay").textContent = "0.0°";
   }
 
-  // 보행 모드 시작/정지 및 초기화
+  testToggleBtn.addEventListener("click", () => {
+    if (!isTesting && testStepCount >= TEST_TARGET_STEPS) {
+      resetTestState();
+    }
+    isTesting = !isTesting;
+    if (isTesting) {
+      testToggleBtn.textContent = "시험 일시정지";
+      testToggleBtn.className = "btn-danger";
+    } else {
+      testToggleBtn.textContent = "시험 측정 재개";
+      testToggleBtn.className = "btn-primary";
+    }
+  });
+
+  document.getElementById("resetTestBtn").addEventListener("click", resetTestState);
+
+  // 보행 모드 시작/정지 및 초기화 (제한 없는 누적 걸음 수 + 스프링 누적 일량 표시)
   const walkToggleBtn = document.getElementById("walkToggleBtn");
   walkToggleBtn.addEventListener("click", () => {
-    // 이미 15걸음 완료된 상태에서 다시 시작 누르면 자동 리셋 후 시작
-    if (!isWalking && stepCount >= TARGET_STEPS) {
-      resetWalkState();
-    }
-
     isWalking = !isWalking;
     if (isWalking) {
       walkToggleBtn.textContent = "보행 일시정지";
@@ -601,6 +692,12 @@
         const m = String(Math.floor(walkSeconds / 60)).padStart(2, "0");
         const s = String(walkSeconds % 60).padStart(2, "0");
         document.getElementById("walkTimeDisplay").textContent = `${m}:${s}`;
+
+        // 실시간 평균 보조 일률(W = 총 일량 J / 보행 시간 s) 갱신
+        if (walkSeconds > 0) {
+          const avgPower = walkTotalSpringWork / walkSeconds;
+          document.getElementById("walkAvgPowerDisplay").textContent = `${avgPower.toFixed(2)} W`;
+        }
       }, 1000);
     } else {
       walkToggleBtn.textContent = "보행 측정 재개";
@@ -609,7 +706,23 @@
     }
   });
 
-  document.getElementById("walkResetBtn").addEventListener("click", resetWalkState);
+  document.getElementById("walkResetBtn").addEventListener("click", () => {
+    isWalking = false;
+    clearInterval(walkTimer);
+    walkToggleBtn.textContent = "보행 측정 시작";
+    walkToggleBtn.className = "btn-primary";
+    stepCount = 0;
+    stepPeaks = [];
+    walkSeconds = 0;
+    walkTotalSpringWork = 0.0;
+    stepState = "EXTENDED";
+    document.getElementById("stepCountDisplay").textContent = "0 걸음";
+    document.getElementById("walkTimeDisplay").textContent = "00:00";
+    document.getElementById("avgFlexDisplay").textContent = "0.0°";
+    document.getElementById("walkTotalWorkDisplay").textContent = "0.00 J";
+    document.getElementById("walkAvgPowerDisplay").textContent = "0.00 W";
+    updateWalkCalibrationBadge();
+  });
 
   // 실시간 데이터 처리 루프
   function processSensorAngle(newRaw) {
@@ -646,55 +759,97 @@
     else if (effectiveFlex < 45) document.getElementById("phaseText").textContent = "보행 굴곡 구간";
     else document.getElementById("phaseText").textContent = "고굴곡 보조 작동 중";
 
-    // 시험 보행 통계 & 그래프
-    if (effectiveFlex > testMaxAngle) testMaxAngle = effectiveFlex;
-    if (currentTension > testMaxTension) testMaxTension = currentTension;
-    document.getElementById("testMaxAngle").textContent = `${testMaxAngle.toFixed(1)}°`;
-    document.getElementById("testMaxTension").textContent = `${testMaxTension.toFixed(1)} N`;
-    document.getElementById("testAchieveRate").textContent = `${Math.round((testMaxTension / targetN) * 100)}%`;
+    // 시험 보행 모드 실행 중일 때만 파형·통계·15걸음·신전 속도 측정
+    if (isTesting) {
+      if (effectiveFlex > testMaxAngle) testMaxAngle = effectiveFlex;
+      if (currentTension > testMaxTension) testMaxTension = currentTension;
+      document.getElementById("testMaxAngle").textContent = `${testMaxAngle.toFixed(1)}°`;
+      document.getElementById("testMaxTension").textContent = `${testMaxTension.toFixed(1)} N`;
+      document.getElementById("testAchieveRate").textContent = `${Math.round((testMaxTension / targetN) * 100)}%`;
 
-    angleHistory.push(effectiveFlex);
-    if (angleHistory.length > 100) angleHistory.shift();
-    drawChart();
+      angleHistory.push(effectiveFlex);
+      if (angleHistory.length > 100) angleHistory.shift();
+      drawChart();
 
-    // 신전 속도 및 스프링 보조 일량(J) / 일률(W) 사이클 감지
-    const now = performance.now();
-    if (extCycleState === "IDLE") {
-      if (effectiveFlex >= 40) {
-        extCycleState = "FLEXED";
-        cyclePeakAngle = effectiveFlex;
-      }
-    } else if (extCycleState === "FLEXED") {
-      if (effectiveFlex > cyclePeakAngle) {
-        cyclePeakAngle = effectiveFlex;
-      } else if (effectiveFlex < cyclePeakAngle - 3.0) {
-        extCycleState = "EXTENDING";
-        extStartTime = now;
-        extStartAngle = effectiveFlex;
-      }
-    } else if (extCycleState === "EXTENDING") {
-      if (effectiveFlex > cyclePeakAngle) {
-        extCycleState = "FLEXED";
-        cyclePeakAngle = effectiveFlex;
-      } else if (effectiveFlex <= 10) {
-        const durationSec = (now - extStartTime) / 1000;
-        const deltaDeg = extStartAngle - effectiveFlex;
-        if (durationSec > 0.05 && deltaDeg > 15) {
-          lastMeasuredDuration = durationSec;
-          lastMeasuredSpeed = deltaDeg / durationSec;
-
-          const thetaRad = (cyclePeakAngle * Math.PI) / 180;
-          lastSpringWork = 0.5 * (k * cyclePeakAngle) * thetaRad;
-          lastSpringPower = lastSpringWork / durationSec;
-
-          updateSpeedComparisonUI();
+      // 신전 속도 및 스프링 보조 일량(J) / 일률(W) 사이클 감지
+      const now = performance.now();
+      if (extCycleState === "IDLE") {
+        if (effectiveFlex >= 35) {
+          extCycleState = "FLEXED";
+          cyclePeakAngle = effectiveFlex;
         }
-        extCycleState = "IDLE";
-        cyclePeakAngle = 0;
+      } else if (extCycleState === "FLEXED") {
+        if (effectiveFlex > cyclePeakAngle) {
+          cyclePeakAngle = effectiveFlex;
+        } else if (effectiveFlex < cyclePeakAngle - 3.0) {
+          extCycleState = "EXTENDING";
+          extStartTime = now;
+          extStartAngle = effectiveFlex;
+        }
+      } else if (extCycleState === "EXTENDING") {
+        if (effectiveFlex > cyclePeakAngle) {
+          extCycleState = "FLEXED";
+          cyclePeakAngle = effectiveFlex;
+        } else if (effectiveFlex <= 15) {
+          const durationSec = (now - extStartTime) / 1000;
+          const deltaDeg = extStartAngle - effectiveFlex;
+          if (durationSec > 0.05 && deltaDeg > 10) {
+            const speed = deltaDeg / durationSec;
+            const thetaRad = (cyclePeakAngle * Math.PI) / 180;
+            const work = 0.5 * (k * cyclePeakAngle) * thetaRad;
+            const power = work / durationSec;
+
+            speedRecords.push(speed);
+            durationRecords.push(durationSec);
+            workRecords.push(work);
+            powerRecords.push(power);
+
+            lastMeasuredSpeed = speedRecords.reduce((a, b) => a + b, 0) / speedRecords.length;
+            lastMeasuredDuration = durationRecords.reduce((a, b) => a + b, 0) / durationRecords.length;
+            lastSpringWork = workRecords.reduce((a, b) => a + b, 0) / workRecords.length;
+            lastSpringPower = powerRecords.reduce((a, b) => a + b, 0) / powerRecords.length;
+
+            // 보행 모드에서 쓸 수 있도록 시험 모드 측정 평균값 저장
+            localStorage.setItem("savedCalibSpeed", lastMeasuredSpeed);
+            localStorage.setItem("savedCalibDuration", lastMeasuredDuration);
+            localStorage.setItem("savedCalibWork", lastSpringWork);
+            localStorage.setItem("savedCalibPower", lastSpringPower);
+
+            updateSpeedComparisonUI();
+            updateWalkCalibrationBadge();
+          }
+          extCycleState = "IDLE";
+          cyclePeakAngle = 0;
+        }
+      }
+
+      // 시험 보행 모드 15걸음 카운트 및 완료 알림
+      if (testStepState === "EXTENDED") {
+        if (effectiveFlex >= 35) {
+          testStepState = "FLEXED";
+        }
+      } else if (testStepState === "FLEXED") {
+        if (effectiveFlex <= 15) {
+          testStepCount++;
+          document.getElementById("testStepDisplay").textContent = `${testStepCount} / ${TEST_TARGET_STEPS}`;
+          testStepState = "EXTENDED";
+
+          if (testStepCount >= TEST_TARGET_STEPS) {
+            isTesting = false;
+            testToggleBtn.textContent = "시험 측정 시작";
+            testToggleBtn.className = "btn-primary";
+
+            springAlert.className = "alert-box success";
+            springAlert.innerHTML = `✅ <strong>측정이 완료되었습니다.</strong> (${TEST_TARGET_STEPS}걸음 시험 보행 분석 완료 — 보행 모드에 스프링 보조 일량 반영됨)`;
+            setTimeout(() => {
+              alert("측정이 완료되었습니다.");
+            }, 50);
+          }
+        }
       }
     }
 
-    // 보행 모드 걸음 수 검출 (15걸음 도달 시 자동 완료 알림)
+    // 보행 모드 걸음 수 검출 + 시험 모드에서 측정한 스프링 보조 일량 실시간 누적
     if (isWalking) {
       if (stepState === "EXTENDED") {
         if (effectiveFlex >= 35) {
@@ -707,24 +862,24 @@
           stepCount++;
           stepPeaks.push(currentStepPeak);
           const avg = stepPeaks.reduce((a, b) => a + b, 0) / stepPeaks.length;
-          document.getElementById("stepCountDisplay").textContent = `${stepCount} / ${TARGET_STEPS} 걸음`;
+
+          // 시험 모드에서 측정된 걸음당 스프링 일량이 있으면 우선 적용, 없으면 해당 걸음 피크 각도로 계산
+          const thetaRad = (currentStepPeak * Math.PI) / 180;
+          const stepInstantWork = 0.5 * (k * currentStepPeak) * thetaRad;
+          const stepWork = lastSpringWork > 0 ? lastSpringWork : stepInstantWork;
+          walkTotalSpringWork += stepWork;
+
+          document.getElementById("stepCountDisplay").textContent = `${stepCount} 걸음`;
           document.getElementById("avgFlexDisplay").textContent = `${avg.toFixed(1)}°`;
+          document.getElementById("walkTotalWorkDisplay").textContent = `${walkTotalSpringWork.toFixed(2)} J`;
+          document.getElementById("walkPerStepWorkDisplay").textContent = `${(walkTotalSpringWork / stepCount).toFixed(2)} J`;
+
+          if (walkSeconds > 0) {
+            document.getElementById("walkAvgPowerDisplay").textContent = `${(walkTotalSpringWork / walkSeconds).toFixed(2)} W`;
+          }
+
           stepState = "EXTENDED";
           currentStepPeak = 0;
-
-          // 15걸음 달성 시 자동 종료 및 완료 알림
-          if (stepCount >= TARGET_STEPS) {
-            isWalking = false;
-            clearInterval(walkTimer);
-            walkToggleBtn.textContent = "보행 측정 시작";
-            walkToggleBtn.className = "btn-primary";
-
-            springAlert.className = "alert-box success";
-            springAlert.innerHTML = `✅ <strong>측정이 완료되었습니다.</strong> (${TARGET_STEPS}걸음 완료 / 평균 최대 굽힘 ${avg.toFixed(1)}°)`;
-            setTimeout(() => {
-              alert("측정이 완료되었습니다.");
-            }, 50);
-          }
         }
       }
     }
