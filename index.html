@@ -35,57 +35,42 @@
     .btn-warning { background: var(--warning); color: #0f172a; }
     .btn-danger { background: var(--danger); color: white; }
 
-    /* 보조 모드 선택 바 (스윙보조모드 / 기립보조모드) */
     .pos-selector {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
       background: var(--card); padding: 6px; border-radius: 12px;
-      border: 1.5px solid var(--border); margin-bottom: 14px;
+      border: 1.5px solid var(--border); margin-bottom: 12px;
     }
     .pos-btn {
-      background: transparent; color: var(--muted); padding: 11px; border-radius: 8px;
+      background: transparent; color: var(--muted); padding: 10px; border-radius: 8px;
       font-size: 0.95rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
     .pos-btn.active-swing { background: var(--primary); color: white; }
     .pos-btn.active-stand { background: var(--accent); color: white; }
     .pos-sub { font-size: 0.72rem; font-weight: 500; opacity: 0.88; }
 
-    /* 시작 시 강제 실행되는 스프링 점검 모달 */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.88);
-      display: flex; align-items: center; justify-content: center;
-      padding: 16px; z-index: 9999; backdrop-filter: blur(4px);
+    .nav-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: var(--card); padding: 6px; border-radius: 12px;
+      border: 1px solid var(--border); margin-bottom: 14px;
     }
-    .modal-overlay.hidden { display: none; }
-    .modal-card {
-      background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
-      padding: 22px; width: 100%; max-width: 460px; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    .nav-btn {
+      background: transparent; color: var(--muted); padding: 10px 6px; border-radius: 8px;
+      font-size: 0.86rem; font-weight: 700; text-align: center;
     }
-    .modal-card.state-danger { border-color: var(--danger); box-shadow: 0 0 30px rgba(239, 68, 68, 0.35); }
-    .modal-card.state-success { border-color: var(--success); }
+    .nav-btn.active { background: #334155; color: #ffffff; border: 1px solid #475569; }
 
-    .modal-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
-    .modal-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.45; margin-bottom: 16px; }
-
-    .check-status-panel {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-      padding: 16px; text-align: center; margin-bottom: 16px;
-    }
-    .check-status-panel.danger { background: rgba(239, 68, 68, 0.16); border-color: var(--danger); color: #fca5a5; }
-    .check-status-panel.success { background: rgba(16, 185, 129, 0.16); border-color: var(--success); color: #6ee7b7; }
-
-    /* 상단 상시 알림 배너 */
-    .alert-box { display: none; padding: 14px 16px; border-radius: 10px; margin-bottom: 16px; font-weight: 600; line-height: 1.5; }
+    .alert-box { display: none; padding: 13px 15px; border-radius: 10px; margin-bottom: 14px; font-size: 0.88rem; font-weight: 600; line-height: 1.45; }
     .alert-box.danger { display: block; background: rgba(239, 68, 68, 0.18); border: 1.5px solid var(--danger); color: #fca5a5; }
     .alert-box.success { display: block; background: rgba(16, 185, 129, 0.18); border: 1.5px solid var(--success); color: #6ee7b7; }
+    .alert-box.info { display: block; background: rgba(59, 130, 246, 0.16); border: 1.5px solid var(--primary); color: #93c5fd; }
 
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
-    .card-title { font-size: 0.9rem; color: var(--muted); font-weight: 600; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .card-title { font-size: 0.92rem; color: #e2e8f0; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    @media (max-width: 560px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 400px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .grid-2, .grid-3 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 400px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
     .input-group { display: flex; flex-direction: column; gap: 6px; }
     .input-group label { font-size: 0.8rem; color: var(--muted); }
@@ -95,78 +80,51 @@
       padding: 9px 12px; border-radius: 8px; font-size: 1rem; font-weight: 600;
     }
 
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--card); padding: 6px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 14px; }
-    .tab-btn { background: transparent; color: var(--muted); padding: 10px; border-radius: 8px; font-size: 0.95rem; }
-    .tab-btn.active { background: var(--primary); color: white; }
-
     .metric-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
     .metric-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
-    .metric-val { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.5px; }
+    .metric-val { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.5px; }
     .metric-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    .step-guide {
+      background: rgba(15, 23, 42, 0.75); border: 1px solid var(--border); border-radius: 10px;
+      padding: 13px; margin-bottom: 12px; font-size: 0.84rem; color: #cbd5e1; line-height: 1.55;
+    }
+    .step-guide strong { color: #fbbf24; }
+
+    .check-result-box {
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 14px; text-align: center; margin-top: 12px;
+    }
+    .check-result-box.danger { background: rgba(239, 68, 68, 0.16); border-color: var(--danger); color: #fca5a5; }
+    .check-result-box.success { background: rgba(16, 185, 129, 0.16); border-color: var(--success); color: #6ee7b7; }
 
     .sub-panel {
       background: rgba(15, 23, 42, 0.65); border: 1px solid var(--border); border-radius: 10px;
-      padding: 14px; margin-top: 14px;
+      padding: 14px; margin-top: 12px;
     }
     .sub-panel-header {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
       margin-bottom: 10px;
     }
 
-    .progress-wrap { background: var(--bg); height: 14px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin-top: 10px; }
+    .progress-wrap { background: var(--bg); height: 12px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin-top: 10px; }
     .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #10b981); transition: width 0.08s linear; }
 
     canvas { width: 100%; height: 170px; background: var(--bg); border-radius: 8px; border: 1px solid var(--border); display: block; }
     .checkbox-label { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--muted); cursor: pointer; }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-
-  <!-- 앱 시작 시 무조건 실행되는 착용 전 스프링 자동 점검 팝업 -->
-  <div id="startupModal" class="modal-overlay">
-    <div id="startupModalCard" class="modal-card">
-      <div class="modal-title" id="modalTitleText">🔍 착용 전 스프링 상태 자동 점검 (스윙보조모드)</div>
-      <div class="modal-desc" id="modalDescText">
-        자중 오차를 없애기 위해 보조기를 <strong>평평한 바닥에 옆으로 눕힌 상태</strong>로 두고 블루투스를 연결하면, 새 스프링 기준 각도보다 <strong>5.0° 이상 벌어졌는지</strong> 자동으로 판정합니다.
-      </div>
-
-      <div id="modalCheckResult" class="check-status-panel">
-        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:6px;">현재 센서 수신 대기 중</div>
-        <div style="font-size:1.3rem; font-weight:700;">블루투스를 연결해 점검을 시작하세요</div>
-      </div>
-
-      <div class="grid-2" style="margin-bottom:14px; font-size:0.82rem;">
-        <div style="background:var(--bg); padding:10px; border-radius:8px; border:1px solid var(--border);">
-          <div style="color:var(--muted);">새 스프링 기준 각도</div>
-          <div style="font-size:1.1rem; font-weight:700; margin-top:2px;"><span id="modalBaseVal">40.0</span>°</div>
-        </div>
-        <div style="background:var(--bg); padding:10px; border-radius:8px; border:1px solid var(--border);">
-          <div style="color:var(--muted);">현재 측정 각도</div>
-          <div style="font-size:1.1rem; font-weight:700; margin-top:2px;"><span id="modalCurrVal">-</span>°</div>
-        </div>
-      </div>
-
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <button id="modalConnectBtn" class="btn-primary" style="width:100%; padding:13px;">HM-10 블루투스 연결 및 자동 점검</button>
-        <button id="modalProceedBtn" class="btn-success hidden" style="width:100%; padding:13px;">확인 완료 — 보조기 사용 시작</button>
-        <button id="modalBypassBtn" class="btn-outline" style="width:100%; font-size:0.8rem; padding:8px;">점검 건너뛰기 (초기 기준값 설정용)</button>
-      </div>
-    </div>
-  </div>
 
   <header>
     <div>
       <h1>스마트 무릎 보조기 시스템</h1>
       <span id="bleStatus" class="status-badge">블루투스 미연결</span>
     </div>
-    <div style="display:flex; gap:8px;">
-      <button id="reopenCheckBtn" class="btn-warning" style="padding:8px 12px; font-size:0.82rem;">스프링 재점검</button>
-      <button id="connectBtn" class="btn-primary">HM-10 연결</button>
-    </div>
+    <button id="connectBtn" class="btn-primary">HM-10 연결</button>
   </header>
 
-  <!-- 보조 모드 선택 (스윙보조모드 / 기립보조모드) -->
   <div class="pos-selector">
     <button id="posSwingBtn" class="pos-btn active-swing">
       <span>스윙보조모드</span>
@@ -178,71 +136,24 @@
     </button>
   </div>
 
-  <!-- 메인 화면 상단 스프링 상태 알림 배너 -->
+  <div class="nav-tabs">
+    <button id="navSetup" class="nav-btn active">1. 세팅·스프링점검</button>
+    <button id="navTest" class="nav-btn">2. 무보조 기준측정</button>
+    <button id="navWalk" class="nav-btn">3. 보조 보행분석</button>
+  </div>
+
   <div id="springAlert" class="alert-box"></div>
 
-  <!-- 기본 설정 패널 -->
-  <div class="card">
-    <div class="card-title">
-      <span id="settingsTitle">기본 설정 및 영점 보정 (스윙보조모드)</span>
-      <span style="font-size:0.78rem;">센서 원시각: <strong id="rawAngleText">0.0°</strong></span>
-    </div>
-
-    <div class="grid-2" style="margin-bottom: 12px;">
-      <!-- 몸무게 설정 -->
-      <div class="input-group">
-        <label for="weightInput">사용자 몸무게 (kg)</label>
-        <div class="input-row">
-          <input type="number" id="weightInput" value="70" min="30" max="150" step="1" />
-          <span style="color:var(--muted); font-size:0.9rem;">kg</span>
-        </div>
-        <div style="font-size:0.78rem; color:#60a5fa;">목표 권장 보조력: <strong id="targetForceText">105.0 N</strong></div>
-      </div>
-
-      <!-- 새 스프링 기준 무부하 구부러짐 각도 설정 -->
-      <div class="input-group">
-        <label for="baseSpringBend" id="baseSpringLabel">새 스프링 무부하 구부러짐 기준 (°)</label>
-        <div class="input-row">
-          <input type="number" id="baseSpringBend" value="40.0" step="0.5" />
-          <button id="saveBaseBtn" class="btn-outline" style="white-space:nowrap; font-size:0.78rem; padding:9px 10px;">현재값 기준저장</button>
-        </div>
-        <div style="font-size:0.78rem; color:#fbbf24; font-weight:600;" id="baseSpringHint">
-          ※ 바닥에 눕힌 기준보다 5.0° 이상 벌어지면 교체 알림
-        </div>
-      </div>
-    </div>
-
-    <!-- 각도 영점 버튼 -->
-    <button id="zeroBtn" class="btn-outline" style="width:100%;">각도 영점 버튼 (다리를 완전히 폈을 때 = 0°)</button>
-
-    <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-      <label class="checkbox-label">
-        <input type="checkbox" id="invertDir" />
-        구부릴 때 각도가 마이너스로 나오면 체크 (방향 반전)
-      </label>
-      <div style="font-size:0.78rem; color:var(--muted);">
-        스프링 상수 k: <input type="number" id="springKInput" value="1.5" step="0.1" style="width:65px; padding:4px 6px; font-size:0.82rem;" /> N/deg
-      </div>
-    </div>
-  </div>
-
-  <!-- 모드 전환 탭 -->
-  <div class="tabs">
-    <button id="tabTest" class="tab-btn active">시험 모드</button>
-    <button id="tabWalk" class="tab-btn">보행 모드</button>
-  </div>
-
-  <!-- 공통 실시간 게이지 -->
-  <div class="card">
+  <div class="card" style="padding:12px 16px;">
     <div class="grid-2">
-      <div class="metric-box">
+      <div class="metric-box" style="padding:10px;">
         <div class="metric-label">현재 무릎 굽힘 각도</div>
-        <div class="metric-val" id="angleDisplay" style="color:#60a5fa;">0.0°</div>
-        <div class="metric-sub" id="phaseText">대기 중 (완전 펼침)</div>
+        <div class="metric-val" id="angleDisplay" style="color:#60a5fa; font-size:1.65rem;">0.0°</div>
+        <div class="metric-sub" id="phaseText">대기 중 (원시각 0.0°)</div>
       </div>
-      <div class="metric-box">
-        <div class="metric-label" id="tensionBoxLabel">현재 스프링 장력</div>
-        <div class="metric-val" id="tensionDisplay" style="color:#94a3b8;">0.0 N</div>
+      <div class="metric-box" style="padding:10px;">
+        <div class="metric-label">현재 스프링 장력</div>
+        <div class="metric-val" id="tensionDisplay" style="color:#94a3b8; font-size:1.65rem;">0.0 N</div>
         <div class="metric-sub" id="supportRatioText">권장 보조력 대비 0%</div>
       </div>
     </div>
@@ -251,74 +162,146 @@
     </div>
   </div>
 
-  <!-- 시험 모드 화면 -->
-  <div id="panelTest" class="card">
-    <div class="card-title">
-      <span>시험 모드 파형 & 무보조 기준 측정</span>
-      <div style="display:flex; gap:6px;">
-        <button id="testToggleBtn" class="btn-primary" style="padding:5px 12px; font-size:0.78rem;">시험 측정 시작</button>
-        <button id="resetTestBtn" class="btn-outline" style="padding:5px 10px; font-size:0.78rem;">기록 초기화</button>
+  <!-- [화면 1] 초기 세팅 및 모드별 맞춤 스프링 점검 -->
+  <div id="viewSetup">
+    <div class="card">
+      <div class="card-title">
+        <span id="springCheckTitle">🔍 스프링 교체 주기 점검 (스윙보조모드)</span>
+        <span style="font-size:0.78rem; color:#fbbf24;">판정 기준: 5.0° 변형</span>
       </div>
-    </div>
-    <div class="grid-4" style="margin-bottom:12px;">
-      <div class="metric-box" style="padding:10px;">
-        <div class="metric-label">시험 진행 걸음</div>
-        <div class="metric-val" id="testStepDisplay" style="font-size:1.3rem; color:#fbbf24;">0 / 15</div>
-      </div>
-      <div class="metric-box" style="padding:10px;">
-        <div class="metric-label">무보조 최대 각도</div>
-        <div class="metric-val" id="testMaxAngle" style="font-size:1.3rem;">0.0°</div>
-      </div>
-      <div class="metric-box" style="padding:10px;">
-        <div class="metric-label">스프링 장력</div>
-        <div class="metric-val" style="font-size:1.3rem; color:#94a3b8;">0.0 N</div>
-      </div>
-      <div class="metric-box" style="padding:10px;">
-        <div class="metric-label">스프링 일량</div>
-        <div class="metric-val" id="testWorkDisplay" style="font-size:1.3rem; color:#94a3b8;">0.00 J</div>
-      </div>
-    </div>
-    <canvas id="angleChart" width="660" height="170"></canvas>
-    <div style="font-size:0.76rem; color:var(--muted); margin-top:6px;">파란선: 실시간 관절 굽힘 각도 (°) — 최근 100개 데이터</div>
 
-    <!-- 무보조 기준 속도 저장 결과 패널 -->
-    <div class="sub-panel">
-      <div class="sub-panel-header">
-        <div>
-          <div style="font-size:0.88rem; font-weight:700; color:#e2e8f0;">📏 무보조 기준 데이터</div>
-          <div style="font-size:0.76rem; color:var(--muted); margin-top:2px;">
-            15걸음 시험 측정 완료 시 평균 관절 속도와 소요 시간이 자동 저장되어 보행 모드에서 비교됩니다.
+      <div class="step-guide" id="springCheckGuide">
+        <strong>[스윙보조모드 측정 방법 — 수직 세워 들기 방식]</strong><br>
+        1. 보조기를 착용하지 않은 상태에서 <strong>수직으로 똑바로 세워 듭니다.</strong><br>
+        2. 후면 스프링 장력만으로 자연스럽게 접힌 정지 각도를 확인합니다.<br>
+        3. 새 스프링이라면 <strong>[새 스프링 기준 저장]</strong>을, 기존 스프링 점검이라면 <strong>[현재 각도로 교체 판정]</strong>을 누르세요.
+      </div>
+
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="metric-box" style="padding:10px;">
+          <div class="metric-label" id="savedBaseMetricLabel">저장된 새 스프링 기준 각도</div>
+          <div class="metric-val" style="font-size:1.45rem; color:#e2e8f0;"><span id="savedBaseDisplay">40.0</span>°</div>
+          <div class="metric-sub" id="savedBaseMetricSub">수직 정지 기준값</div>
+        </div>
+        <div class="metric-box" style="padding:10px;">
+          <div class="metric-label" id="liveRestMetricLabel">현재 자연 정지 각도</div>
+          <div class="metric-val" style="font-size:1.45rem; color:#60a5fa;"><span id="liveRestAngleDisplay">0.0</span>°</div>
+          <div class="metric-sub" id="liveDriftSub">기준 대비 변형: 0.0°</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <button id="saveBaseBtn" class="btn-outline">새 스프링 기준 저장</button>
+        <button id="runSpringCheckBtn" class="btn-warning">현재 각도로 교체 판정</button>
+      </div>
+
+      <div id="springCheckResult" class="check-result-box">
+        보조기를 수직으로 세워 든 상태에서 <strong>[현재 각도로 교체 판정]</strong> 버튼을 눌러주세요.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>⚙️ 기본 파라미터 및 영점 설정</span>
+        <span style="font-size:0.78rem; color:var(--muted);">원시각: <strong id="rawAngleText">0.0°</strong></span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="input-group">
+          <label for="weightInput">사용자 몸무게 (kg)</label>
+          <div class="input-row">
+            <input type="number" id="weightInput" value="70" min="30" max="150" step="1" />
+            <span style="color:var(--muted); font-size:0.9rem;">kg</span>
           </div>
+          <div style="font-size:0.78rem; color:#60a5fa;">목표 권장 보조력: <strong id="targetForceText">105.0 N</strong></div>
         </div>
-        <button id="saveBaselineSpeedBtn" class="btn-outline" style="font-size:0.78rem; padding:7px 10px; white-space:nowrap;">
-          현재 측정값 기준 확정
-        </button>
+
+        <div class="input-group">
+          <label for="springKInput">스프링 상수 k (N/deg)</label>
+          <div class="input-row">
+            <input type="number" id="springKInput" value="1.5" step="0.05" />
+            <span style="color:var(--muted); font-size:0.85rem; white-space:nowrap;">N/deg</span>
+          </div>
+          <div style="font-size:0.78rem; color:var(--muted);">장착 위치·실측 장력 기준 고정값</div>
+        </div>
       </div>
 
-      <div class="grid-3">
-        <div class="metric-box" style="padding:10px;">
-          <div class="metric-label">저장된 무보조 기준 속도</div>
-          <div class="metric-val" id="baselineSpeedDisplay" style="font-size:1.25rem; color:#60a5fa;">미설정</div>
-          <div class="metric-sub" id="baselineTimeDisplay">1회 소요 시간: -</div>
-        </div>
-        <div class="metric-box" style="padding:10px;">
-          <div class="metric-label">현재 시험 측정 평균 속도</div>
-          <div class="metric-val" id="currentSpeedDisplay" style="font-size:1.25rem; color:#e2e8f0;">0.0 °/s</div>
-          <div class="metric-sub" id="currentTimeDisplay">소요 시간: 0.00 s</div>
-        </div>
-        <div class="metric-box" style="padding:10px;">
-          <div class="metric-label">스프링 상태</div>
-          <div class="metric-val" style="font-size:1.15rem; color:#94a3b8;">미장착</div>
-          <div class="metric-sub">장력 및 일량 0 고정</div>
+      <button id="zeroBtn" class="btn-outline" style="width:100%; margin-bottom:10px;">
+        각도 영점 버튼 (다리를 완전히 일자로 폈을 때 = 0.0°)
+      </button>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <label class="checkbox-label">
+          <input type="checkbox" id="invertDir" />
+          구부릴 때 각도가 마이너스로 나오면 체크 (방향 반전)
+        </label>
+        <div style="font-size:0.78rem; color:var(--muted);">
+          기준 각도 수동 입력: <input type="number" id="baseSpringBend" value="40.0" step="0.5" style="width:68px; padding:4px 6px; font-size:0.82rem;" /> °
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 보행 모드 화면 -->
-  <div id="panelWalk" class="card hidden">
+  <!-- [화면 2] 무보조 기준 측정 (시험 모드) -->
+  <div id="viewTest" class="card hidden">
     <div class="card-title">
-      <span id="walkPanelTitle">보행 모드 트래킹 & 보조 효과 분석 (스윙보조모드)</span>
+      <span id="testPanelTitle">📏 무보조 기준 속도 측정 (스윙보조모드)</span>
+      <div style="display:flex; gap:6px;">
+        <button id="testToggleBtn" class="btn-primary" style="padding:6px 12px; font-size:0.8rem;">시험 측정 시작</button>
+        <button id="resetTestBtn" class="btn-outline" style="padding:6px 10px; font-size:0.8rem;">초기화</button>
+      </div>
+    </div>
+
+    <div class="step-guide" style="margin-bottom:12px;">
+      스프링을 분리한 상태에서 <strong>[시험 측정 시작]</strong>을 누르고 15걸음을 걸으면, 무보조 상태의 평균 관절 각속도(°/s)가 자동 저장되어 다음 탭의 보행 분석 기준이 됩니다.
+    </div>
+
+    <div class="grid-3" style="margin-bottom:12px;">
+      <div class="metric-box" style="padding:10px;">
+        <div class="metric-label">시험 진행 걸음</div>
+        <div class="metric-val" id="testStepDisplay" style="font-size:1.35rem; color:#fbbf24;">0 / 15</div>
+      </div>
+      <div class="metric-box" style="padding:10px;">
+        <div class="metric-label">무보조 최대 각도</div>
+        <div class="metric-val" id="testMaxAngle" style="font-size:1.35rem;">0.0°</div>
+      </div>
+      <div class="metric-box" style="padding:10px;">
+        <div class="metric-label">현재 평균 관절 속도</div>
+        <div class="metric-val" id="currentSpeedDisplay" style="font-size:1.35rem; color:#60a5fa;">0.0 °/s</div>
+      </div>
+    </div>
+
+    <canvas id="angleChart" width="660" height="170"></canvas>
+    <div style="font-size:0.76rem; color:var(--muted); margin-top:6px;">파란선: 실시간 관절 굽힘 각도 (°) — 최근 100개 데이터</div>
+
+    <div class="sub-panel">
+      <div class="sub-panel-header">
+        <div>
+          <div style="font-size:0.88rem; font-weight:700; color:#e2e8f0;">저장된 무보조 기준 데이터</div>
+          <div style="font-size:0.76rem; color:var(--muted);" id="currentTimeDisplay">현재 측정 1회 소요 시간: 0.00 s</div>
+        </div>
+        <button id="saveBaselineSpeedBtn" class="btn-outline" style="font-size:0.78rem; padding:7px 10px;">
+          현재 측정값 수동 확정
+        </button>
+      </div>
+
+      <div class="grid-2">
+        <div class="metric-box" style="padding:10px;">
+          <div class="metric-label">확정된 무보조 기준 속도</div>
+          <div class="metric-val" id="baselineSpeedDisplay" style="font-size:1.25rem; color:#60a5fa;">미설정</div>
+        </div>
+        <div class="metric-box" style="padding:10px;">
+          <div class="metric-label">확정된 1회 소요 시간</div>
+          <div class="metric-val" id="baselineTimeDisplay" style="font-size:1.25rem; color:#e2e8f0;">-</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- [화면 3] 보조 보행 분석 (보행 모드) -->
+  <div id="viewWalk" class="card hidden">
+    <div class="card-title">
+      <span id="walkPanelTitle">🚶 보조 보행 트래킹 & 효과 분석 (스윙보조모드)</span>
       <div style="display:flex; gap:6px;">
         <button id="walkToggleBtn" class="btn-primary" style="padding:6px 12px; font-size:0.8rem;">보행 측정 시작</button>
         <button id="walkResetBtn" class="btn-outline" style="padding:6px 10px; font-size:0.8rem;">초기화</button>
@@ -328,19 +311,18 @@
     <div class="grid-3" style="margin-bottom:12px;">
       <div class="metric-box">
         <div class="metric-label">누적 걸음 수</div>
-        <div class="metric-val" id="stepCountDisplay" style="color:#fbbf24; font-size:1.55rem;">0 걸음</div>
+        <div class="metric-val" id="stepCountDisplay" style="color:#fbbf24; font-size:1.5rem;">0 걸음</div>
       </div>
       <div class="metric-box">
         <div class="metric-label">보행 시간</div>
-        <div class="metric-val" id="walkTimeDisplay" style="font-size:1.55rem;">00:00</div>
+        <div class="metric-val" id="walkTimeDisplay" style="font-size:1.5rem;">00:00</div>
       </div>
       <div class="metric-box">
         <div class="metric-label">평균 최대 굽힘</div>
-        <div class="metric-val" id="avgFlexDisplay" style="font-size:1.55rem;">0.0°</div>
+        <div class="metric-val" id="avgFlexDisplay" style="font-size:1.5rem;">0.0°</div>
       </div>
     </div>
 
-    <!-- 무보조 기준 대비 향상 효과 분석 패널 -->
     <div class="sub-panel" style="margin-top:0; margin-bottom:12px;">
       <div class="sub-panel-header" style="margin-bottom:8px;">
         <div style="font-size:0.88rem; font-weight:700; color:#fbbf24;">⚡ 무보조 기준 대비 향상 효과</div>
@@ -351,43 +333,42 @@
 
       <div class="grid-3">
         <div class="metric-box" style="padding:10px;">
-          <div class="metric-label" id="walkSpeedLabel">보행 평균 관절 속도</div>
-          <div class="metric-val" id="walkSpeedDisplay" style="font-size:1.3rem; color:#60a5fa;">0.0 °/s</div>
+          <div class="metric-label">보행 평균 관절 속도</div>
+          <div class="metric-val" id="walkSpeedDisplay" style="font-size:1.25rem; color:#60a5fa;">0.0 °/s</div>
           <div class="metric-sub" id="walkDurationDisplay">1회 소요: 0.00 s</div>
         </div>
         <div class="metric-box" style="padding:10px;">
           <div class="metric-label">무보조 대비 속도 향상률</div>
-          <div class="metric-val" id="walkSpeedGainDisplay" style="font-size:1.3rem; color:#fbbf24;">-</div>
+          <div class="metric-val" id="walkSpeedGainDisplay" style="font-size:1.25rem; color:#fbbf24;">-</div>
           <div class="metric-sub" id="walkTimeSavedDisplay">시간 단축: -</div>
         </div>
         <div class="metric-box" style="padding:10px;">
           <div class="metric-label">목표 보조력 달성률</div>
-          <div class="metric-val" id="walkForceAchieveDisplay" style="font-size:1.3rem; color:#34d399;">0%</div>
+          <div class="metric-val" id="walkForceAchieveDisplay" style="font-size:1.25rem; color:#34d399;">0%</div>
           <div class="metric-sub" id="walkPeakTensionSub">최대 장력: 0.0 N</div>
         </div>
       </div>
     </div>
 
-    <!-- 스프링 실제 수행 일량 & 일률 패널 -->
     <div class="sub-panel" style="margin-top:0;">
       <div class="sub-panel-header" style="margin-bottom:8px;">
-        <div style="font-size:0.88rem; font-weight:700; color:#34d399;">🔋 스프링이 대신 수행한 일</div>
+        <div style="font-size:0.88rem; font-weight:700; color:#34d399;">🔋 스프링 보조 일량 & 출력</div>
       </div>
 
       <div class="grid-3">
         <div class="metric-box" style="padding:10px;">
           <div class="metric-label">스프링 누적 총 일량</div>
-          <div class="metric-val" id="walkTotalWorkDisplay" style="font-size:1.35rem; color:#34d399;">0.00 J</div>
-          <div class="metric-sub">스프링이 보태준 누적 에너지</div>
+          <div class="metric-val" id="walkTotalWorkDisplay" style="font-size:1.3rem; color:#34d399;">0.00 J</div>
+          <div class="metric-sub">누적 보조 에너지</div>
         </div>
         <div class="metric-box" style="padding:10px;">
           <div class="metric-label">실시간 평균 보조 일률</div>
-          <div class="metric-val" id="walkAvgPowerDisplay" style="font-size:1.35rem; color:#a78bfa;">0.00 W</div>
-          <div class="metric-sub">단위 시간당 보조 출력</div>
+          <div class="metric-val" id="walkAvgPowerDisplay" style="font-size:1.3rem; color:#a78bfa;">0.00 W</div>
+          <div class="metric-sub">단위 시간당 출력</div>
         </div>
         <div class="metric-box" style="padding:10px;">
           <div class="metric-label">걸음당 평균 보조 일량</div>
-          <div class="metric-val" id="walkPerStepWorkDisplay" style="font-size:1.35rem; color:#60a5fa;">0.00 J</div>
+          <div class="metric-val" id="walkPerStepWorkDisplay" style="font-size:1.3rem; color:#60a5fa;">0.00 J</div>
           <div class="metric-sub">1걸음당 평균 보조량</div>
         </div>
       </div>
@@ -395,29 +376,19 @@
   </div>
 
 <script>
-  // 스프링 교체 알림 기준 각도 (5.0도 고정)
   const STRETCH_LIMIT = 5.0;
-  // 시험 모드 목표 걸음 수 (15걸음 도달 시 자동 완료)
   const TEST_TARGET_STEPS = 15;
-  // 시험 모드 & 보행 모드 공통 걸음 인식 각도 (45도 이상 굽힘 -> 20도 이하 펼침)
   const STEP_FLEX_THRESHOLD = 45;
   const STEP_EXT_THRESHOLD = 20;
 
-  // 보조 모드: "SWING" (스윙보조모드) | "STAND" (기립보조모드)
-  let assistMode = localStorage.getItem("savedAssistMode") || localStorage.getItem("savedSpringPosition") || "SWING";
-  if (assistMode === "REAR") assistMode = "SWING";
-  if (assistMode === "FRONT") assistMode = "STAND";
-
-  // 하위 탭 모드: "TEST" (시험 모드) | "WALK" (보행 모드)
-  let activeMode = "TEST";
+  let assistMode = localStorage.getItem("savedAssistMode") || "SWING";
+  let activeTab = "SETUP";
 
   let rawAngle = 0.0;
   let zeroOffset = 0.0;
   let currentAngle = 0.0;
   let currentTension = 0.0;
-  let startupCheckDone = false;
 
-  // 시험 모드 기록 (무보조 기준 속도 전용)
   let isTesting = false;
   let testStepCount = 0;
   let testStepState = "EXTENDED";
@@ -433,11 +404,9 @@
   let currentTestAvgSpeed = 0.0;
   let currentTestAvgDuration = 0.0;
 
-  // 모드별 저장된 무보조 기준 속도 (스윙보조모드 / 기립보조모드 각각 저장)
   let baselineSpeed = 0.0;
   let baselineDuration = 0.0;
 
-  // 보행 모드 기록
   let isWalking = false;
   let stepCount = 0;
   let stepState = "EXTENDED";
@@ -455,13 +424,11 @@
   let walkSpeedRecords = [];
   let walkDurationRecords = [];
 
-  // BLE 변수
   const FULL_SERVICE_UUID = "0000ffe0-0000-1000-8000-00805f9b34fb";
   const FULL_CHAR_UUID = "0000ffe1-0000-1000-8000-00805f9b34fb";
   let bleDevice = null;
   let rxBuffer = "";
 
-  // DOM 요소
   const weightInput = document.getElementById("weightInput");
   const targetForceText = document.getElementById("targetForceText");
   const baseSpringBendInput = document.getElementById("baseSpringBend");
@@ -469,57 +436,76 @@
   const invertDirCheckbox = document.getElementById("invertDir");
   const springAlert = document.getElementById("springAlert");
 
-  // 시작 모달 요소
-  const startupModal = document.getElementById("startupModal");
-  const startupModalCard = document.getElementById("startupModalCard");
-  const modalCheckResult = document.getElementById("modalCheckResult");
-  const modalBaseVal = document.getElementById("modalBaseVal");
-  const modalCurrVal = document.getElementById("modalCurrVal");
-  const modalProceedBtn = document.getElementById("modalProceedBtn");
-
-  // 로컬 저장값 불러오기
   if (localStorage.getItem("savedWeight")) weightInput.value = localStorage.getItem("savedWeight");
   if (localStorage.getItem("savedZeroOffset")) zeroOffset = parseFloat(localStorage.getItem("savedZeroOffset")) || 0;
   if (localStorage.getItem("savedSpringK")) springKInput.value = localStorage.getItem("savedSpringK");
   if (localStorage.getItem("savedInvert") === "true") invertDirCheckbox.checked = true;
 
-  // 스윙보조모드 / 기립보조모드 전환 시 해당 모드의 기준값 로드 및 UI 갱신
-  function applyAssistModeUI() {
-    const posSwingBtn = document.getElementById("posSwingBtn");
-    const posStandBtn = document.getElementById("posStandBtn");
-    const isSwing = assistMode === "SWING";
+  function showAlert(type, htmlMsg) {
+    springAlert.className = `alert-box ${type}`;
+    springAlert.innerHTML = htmlMsg;
+  }
 
-    posSwingBtn.className = isSwing ? "pos-btn active-swing" : "pos-btn";
-    posStandBtn.className = !isSwing ? "pos-btn active-stand" : "pos-btn";
+  function clearAlert() {
+    springAlert.className = "alert-box";
+    springAlert.innerHTML = "";
+  }
+
+  function getModeCheckGuideSentence() {
+    return assistMode === "SWING"
+      ? "보조기를 수직으로 세워 든 상태에서"
+      : "보조기를 바닥에 옆으로 눕혀 90° 꺾었다 놓은 뒤";
+  }
+
+  function applyAssistModeUI() {
+    const isSwing = assistMode === "SWING";
+    document.getElementById("posSwingBtn").className = isSwing ? "pos-btn active-swing" : "pos-btn";
+    document.getElementById("posStandBtn").className = !isSwing ? "pos-btn active-stand" : "pos-btn";
 
     const modeLabel = isSwing ? "스윙보조모드" : "기립보조모드";
-    document.getElementById("modalTitleText").textContent = `🔍 착용 전 스프링 상태 자동 점검 (${modeLabel})`;
-    document.getElementById("settingsTitle").textContent = `기본 설정 및 영점 보정 (${modeLabel})`;
-    document.getElementById("walkPanelTitle").textContent = `보행 모드 트래킹 & 보조 효과 분석 (${modeLabel})`;
+    document.getElementById("springCheckTitle").textContent = `🔍 스프링 교체 주기 점검 (${modeLabel})`;
+    document.getElementById("testPanelTitle").textContent = `📏 무보조 기준 속도 측정 (${modeLabel})`;
+    document.getElementById("walkPanelTitle").textContent = `🚶 보조 보행 트래킹 & 효과 분석 (${modeLabel})`;
 
     if (isSwing) {
-      document.getElementById("baseSpringLabel").textContent = "새 스프링 무부하 구부러짐 기준 (°)";
-      document.getElementById("baseSpringHint").textContent = "※ 바닥에 눕힌 기준보다 5.0° 이상 벌어지면(줄어들면) 교체 알림";
-      document.getElementById("modalDescText").innerHTML =
-        "자중 오차를 없애기 위해 보조기를 <strong>평평한 바닥에 옆으로 눕힌 상태</strong>로 두고 블루투스를 연결하면, 새 스프링 기준 각도보다 <strong>5.0° 이상 벌어졌는지</strong> 자동으로 판정합니다.";
-      baseSpringBendInput.value = localStorage.getItem("savedBaseSpringBend_SWING") || localStorage.getItem("savedBaseSpringBend_REAR") || localStorage.getItem("savedBaseSpringBend") || "40.0";
-      baselineSpeed = parseFloat(localStorage.getItem("savedBaselineSpeed_SWING") || localStorage.getItem("savedBaselineSpeed_REAR") || localStorage.getItem("savedBaselineSpeed")) || 0.0;
-      baselineDuration = parseFloat(localStorage.getItem("savedBaselineDuration_SWING") || localStorage.getItem("savedBaselineDuration_REAR") || localStorage.getItem("savedBaselineDuration")) || 0.0;
+      document.getElementById("springCheckGuide").innerHTML = `
+        <strong>[스윙보조모드 측정 방법 — 수직 세워 들기 방식]</strong><br>
+        1. 보조기를 착용하지 않은 상태에서 <strong>수직으로 똑바로 세워 듭니다.</strong><br>
+        2. 후면 스프링 장력만으로 자연스럽게 접힌 정지 각도를 확인합니다.<br>
+        3. 새 스프링이라면 <strong>[새 스프링 기준 저장]</strong>을, 기존 스프링 점검이라면 <strong>[현재 각도로 교체 판정]</strong>을 누르세요.`;
+      document.getElementById("savedBaseMetricSub").textContent = "수직 정지 기준값";
+      document.getElementById("liveRestMetricLabel").textContent = "현재 자연 정지 각도";
+      document.getElementById("springCheckResult").className = "check-result-box";
+      document.getElementById("springCheckResult").innerHTML =
+        "보조기를 수직으로 세워 든 상태에서 <strong>[현재 각도로 교체 판정]</strong> 버튼을 눌러주세요.";
+
+      baseSpringBendInput.value = localStorage.getItem("savedBaseSpringBend_SWING") || "40.0";
+      baselineSpeed = parseFloat(localStorage.getItem("savedBaselineSpeed_SWING")) || 0.0;
+      baselineDuration = parseFloat(localStorage.getItem("savedBaselineDuration_SWING")) || 0.0;
     } else {
-      document.getElementById("baseSpringLabel").textContent = "새 스프링 무부하 초기 각도 기준 (°)";
-      document.getElementById("baseSpringHint").textContent = "※ 바닥에 눕힌 기준보다 5.0° 이상 더 구부러지면 교체 알림";
-      document.getElementById("modalDescText").innerHTML =
-        "기립보조모드 점검: 보조기를 <strong>평평한 바닥에 옆으로 눕힌 상태</strong>로 두고 연결하면, 스프링이 늘어나 초기 각도보다 <strong>5.0° 이상 더 구부러졌는지</strong> 자동으로 판정합니다.";
-      baseSpringBendInput.value = localStorage.getItem("savedBaseSpringBend_STAND") || localStorage.getItem("savedBaseSpringBend_FRONT") || "5.0";
-      baselineSpeed = parseFloat(localStorage.getItem("savedBaselineSpeed_STAND") || localStorage.getItem("savedBaselineSpeed_FRONT")) || 0.0;
-      baselineDuration = parseFloat(localStorage.getItem("savedBaselineDuration_STAND") || localStorage.getItem("savedBaselineDuration_FRONT")) || 0.0;
+      document.getElementById("springCheckGuide").innerHTML = `
+        <strong>[기립보조모드 측정 방법 — 눕혀서 90° 굽힘 후 복원 방식]</strong><br>
+        1. 자중 오차를 없애기 위해 보조기를 <strong>평평한 바닥에 옆으로 눕힙니다.</strong><br>
+        2. 관절을 약 <strong>90°까지 굽혔다가 천천히 손을 떼고</strong> 완전히 멈출 때까지 기다립니다.<br>
+        3. 새 스프링이라면 <strong>[새 스프링 기준 저장]</strong>을, 기존 스프링 점검이라면 <strong>[현재 각도로 교체 판정]</strong>을 누르세요.`;
+      document.getElementById("savedBaseMetricSub").textContent = "눕혀서 90° 복원 기준값";
+      document.getElementById("liveRestMetricLabel").textContent = "현재 복원 정지 각도";
+      document.getElementById("springCheckResult").className = "check-result-box";
+      document.getElementById("springCheckResult").innerHTML =
+        "보조기를 바닥에 옆으로 눕혀 90° 꺾었다 놓은 뒤 <strong>[현재 각도로 교체 판정]</strong> 버튼을 눌러주세요.";
+
+      baseSpringBendInput.value = localStorage.getItem("savedBaseSpringBend_STAND") || "5.0";
+      baselineSpeed = parseFloat(localStorage.getItem("savedBaselineSpeed_STAND")) || 0.0;
+      baselineDuration = parseFloat(localStorage.getItem("savedBaselineDuration_STAND")) || 0.0;
     }
 
-    modalBaseVal.textContent = parseFloat(baseSpringBendInput.value).toFixed(1);
+    document.getElementById("savedBaseDisplay").textContent = parseFloat(baseSpringBendInput.value).toFixed(1);
     renderBaselineUI();
 
-    if (bleDevice && bleDevice.gatt.connected) {
-      evaluateSpringCondition(currentAngle);
+    if (bleDevice && bleDevice.gatt && bleDevice.gatt.connected) {
+      showAlert("info", `🔵 <strong>${modeLabel}</strong> 선택됨 — <strong>1. 세팅·스프링점검</strong> 탭에서 ${getModeCheckGuideSentence()} 스프링 상태를 확인하세요.`);
+    } else {
+      clearAlert();
     }
   }
 
@@ -541,27 +527,83 @@
     applyAssistModeUI();
   });
 
-  // 저장된 무보조 기준 속도 UI 동기화
-  function renderBaselineUI() {
-    const badge = document.getElementById("walkBaselineBadge");
-    if (baselineSpeed > 0) {
-      document.getElementById("baselineSpeedDisplay").textContent = `${baselineSpeed.toFixed(1)} °/s`;
-      document.getElementById("baselineTimeDisplay").textContent = `1회 소요 시간: ${baselineDuration.toFixed(2)} s`;
-      badge.textContent = `무보조 기준: ${baselineSpeed.toFixed(1)} °/s (${baselineDuration.toFixed(2)}s)`;
-      badge.style.color = "#60a5fa";
-      badge.style.borderColor = "#3b82f6";
+  const navSetup = document.getElementById("navSetup");
+  const navTest = document.getElementById("navTest");
+  const navWalk = document.getElementById("navWalk");
+  const viewSetup = document.getElementById("viewSetup");
+  const viewTest = document.getElementById("viewTest");
+  const viewWalk = document.getElementById("viewWalk");
+
+  function switchTab(tab) {
+    activeTab = tab;
+    navSetup.classList.toggle("active", tab === "SETUP");
+    navTest.classList.toggle("active", tab === "TEST");
+    navWalk.classList.toggle("active", tab === "WALK");
+
+    viewSetup.classList.toggle("hidden", tab !== "SETUP");
+    viewTest.classList.toggle("hidden", tab !== "TEST");
+    viewWalk.classList.toggle("hidden", tab !== "WALK");
+
+    if (tab === "WALK") {
+      document.getElementById("tensionDisplay").style.color = "#34d399";
+      renderBaselineUI();
     } else {
-      document.getElementById("baselineSpeedDisplay").textContent = "미설정";
-      document.getElementById("baselineTimeDisplay").textContent = "1회 소요 시간: -";
-      badge.textContent = "무보조 기준: 시험 모드 먼저 측정 필요";
-      badge.style.color = "#94a3b8";
-      badge.style.borderColor = "#334155";
+      document.getElementById("tensionDisplay").textContent = "0.0 N";
+      document.getElementById("tensionDisplay").style.color = "#94a3b8";
+      document.getElementById("supportRatioText").textContent = "보행 분석 탭에서 실시간 계산";
     }
   }
 
-  applyAssistModeUI();
+  navSetup.addEventListener("click", () => switchTab("SETUP"));
+  navTest.addEventListener("click", () => switchTab("TEST"));
+  navWalk.addEventListener("click", () => switchTab("WALK"));
 
-  // 몸무게 기반 목표 보조력 계산
+  function evaluateSpringCondition(measuredAngle) {
+    const baseBend = parseFloat(baseSpringBendInput.value) || 0;
+    const isSwing = assistMode === "SWING";
+    const drift = isSwing ? (baseBend - measuredAngle) : (measuredAngle - baseBend);
+    const resultBox = document.getElementById("springCheckResult");
+
+    if (drift >= STRETCH_LIMIT) {
+      const reasonText = isSwing
+        ? `수직 기준 각도(${baseBend.toFixed(1)}°)보다 <strong>${drift.toFixed(1)}° 덜 구부러져(펼쳐져) 있습니다.</strong>`
+        : `눕힌 기준 각도(${baseBend.toFixed(1)}°)보다 <strong>${drift.toFixed(1)}° 더 구부러져 있습니다.</strong>`;
+
+      resultBox.className = "check-result-box danger";
+      resultBox.innerHTML = `
+        <div style="font-size:1.1rem; font-weight:800; margin-bottom:4px;">⚠️ 스프링 교체 필요 (5.0° 초과)</div>
+        <div style="font-size:0.85rem;">${reasonText} 새 스프링으로 교체해 주세요.</div>`;
+      showAlert("danger", `⚠️ <strong>스프링 교체 알림:</strong> ${reasonText} (허용치 5.0° 초과)`);
+    } else {
+      resultBox.className = "check-result-box success";
+      resultBox.innerHTML = `
+        <div style="font-size:1.1rem; font-weight:800; margin-bottom:4px;">✅ 스프링 탄성 정상</div>
+        <div style="font-size:0.85rem;">기준 각도(${baseBend.toFixed(1)}°) 대비 변형량 <strong>${Math.max(0, drift).toFixed(1)}°</strong>로 정상 범위입니다.</div>`;
+      showAlert("success", `✅ <strong>스프링 점검 완료 (${isSwing ? "스윙보조모드" : "기립보조모드"}):</strong> 정상 범위 (변형량 ${Math.max(0, drift).toFixed(1)}°)`);
+    }
+  }
+
+  document.getElementById("runSpringCheckBtn").addEventListener("click", () => {
+    evaluateSpringCondition(currentAngle);
+  });
+
+  document.getElementById("saveBaseBtn").addEventListener("click", () => {
+    baseSpringBendInput.value = currentAngle.toFixed(1);
+    const isSwing = assistMode === "SWING";
+    const key = isSwing ? "savedBaseSpringBend_SWING" : "savedBaseSpringBend_STAND";
+    localStorage.setItem(key, currentAngle.toFixed(1));
+    document.getElementById("savedBaseDisplay").textContent = currentAngle.toFixed(1);
+
+    const methodDesc = isSwing ? "수직 세운 상태의 정지 각도" : "눕혀서 90° 굽힘 후 복원 각도";
+    showAlert("success", `✅ [${isSwing ? "스윙보조모드" : "기립보조모드"}] ${methodDesc}(<strong>${currentAngle.toFixed(1)}°</strong>)를 새 스프링 기준으로 저장했습니다.`);
+  });
+
+  baseSpringBendInput.addEventListener("input", () => {
+    const key = assistMode === "SWING" ? "savedBaseSpringBend_SWING" : "savedBaseSpringBend_STAND";
+    localStorage.setItem(key, baseSpringBendInput.value);
+    document.getElementById("savedBaseDisplay").textContent = parseFloat(baseSpringBendInput.value || 0).toFixed(1);
+  });
+
   function updateTargetForce() {
     const w = parseFloat(weightInput.value) || 70;
     localStorage.setItem("savedWeight", w);
@@ -572,97 +614,36 @@
   weightInput.addEventListener("input", updateTargetForce);
   updateTargetForce();
 
-  baseSpringBendInput.addEventListener("input", () => {
-    const key = assistMode === "SWING" ? "savedBaseSpringBend_SWING" : "savedBaseSpringBend_STAND";
-    localStorage.setItem(key, baseSpringBendInput.value);
-    modalBaseVal.textContent = parseFloat(baseSpringBendInput.value || 0).toFixed(1);
-  });
   springKInput.addEventListener("input", () => localStorage.setItem("savedSpringK", springKInput.value));
   invertDirCheckbox.addEventListener("change", () => localStorage.setItem("savedInvert", invertDirCheckbox.checked));
 
-  // 자동 스프링 상태 판정 함수 (스윙보조모드 / 기립보조모드별 방향 반영)
-  function evaluateSpringCondition(measuredAngle) {
-    const baseBend = parseFloat(baseSpringBendInput.value) || 0;
-    const isSwing = assistMode === "SWING";
-    const drift = isSwing ? (baseBend - measuredAngle) : (measuredAngle - baseBend);
-
-    modalBaseVal.textContent = baseBend.toFixed(1);
-    modalCurrVal.textContent = measuredAngle.toFixed(1);
-    modalProceedBtn.classList.remove("hidden");
-
-    if (drift >= STRETCH_LIMIT) {
-      startupModalCard.className = "modal-card state-danger";
-      modalCheckResult.className = "check-status-panel danger";
-      const reasonText = isSwing
-        ? `기준 구부러짐(<strong>${baseBend.toFixed(1)}°</strong>)보다 현재 보조기가 <strong>${drift.toFixed(1)}° 더 벌어져 있습니다.</strong>`
-        : `기준 각도(<strong>${baseBend.toFixed(1)}°</strong>)보다 현재 보조기가 <strong>${drift.toFixed(1)}° 더 구부러져 있습니다.</strong>`;
-
-      modalCheckResult.innerHTML = `
-        <div style="font-size:1.2rem; font-weight:800; margin-bottom:6px;">⚠️ 스프링 교체 필요!</div>
-        <div style="font-size:0.88rem; line-height:1.45;">
-          ${reasonText}<br>
-          (허용 기준 5.0° 초과) 새 스프링으로 교체하세요.
-        </div>`;
-      modalProceedBtn.textContent = "경고 확인 (그래도 화면으로 이동)";
-      modalProceedBtn.className = "btn-danger";
-
-      springAlert.className = "alert-box danger";
-      springAlert.innerHTML = `⚠️ <strong>스프링 교체 알림!</strong> ${reasonText} (5.0° 초과). 새 스프링으로 교체해 주세요.`;
-    } else {
-      startupModalCard.className = "modal-card state-success";
-      modalCheckResult.className = "check-status-panel success";
-      modalCheckResult.innerHTML = `
-        <div style="font-size:1.2rem; font-weight:800; margin-bottom:6px;">✅ 스프링 상태 정상</div>
-        <div style="font-size:0.88rem; line-height:1.45;">
-          기준 각도(${baseBend.toFixed(1)}°) 대비 변형량 <strong>${Math.max(0, drift).toFixed(1)}°</strong>로 정상 범위(5.0° 미만)입니다.
-        </div>`;
-      modalProceedBtn.textContent = "확인 완료 — 보조기 사용 시작";
-      modalProceedBtn.className = "btn-success";
-
-      springAlert.className = "alert-box success";
-      springAlert.innerHTML = `✅ <strong>착용 전 스프링 점검 완료 (${isSwing ? "스윙보조모드" : "기립보조모드"}):</strong> 탄성 상태 정상 (현재 무부하 각도 ${measuredAngle.toFixed(1)}°)`;
-    }
-  }
-
-  // 모달 버튼 이벤트
-  modalProceedBtn.addEventListener("click", () => {
-    startupModal.classList.add("hidden");
-  });
-
-  document.getElementById("modalBypassBtn").addEventListener("click", () => {
-    startupModal.classList.add("hidden");
-  });
-
-  document.getElementById("reopenCheckBtn").addEventListener("click", () => {
-    startupModal.classList.remove("hidden");
-    if (bleDevice && bleDevice.gatt.connected) {
-      evaluateSpringCondition(currentAngle);
-    }
-  });
-
-  // 각도 영점 버튼
   document.getElementById("zeroBtn").addEventListener("click", () => {
     zeroOffset = rawAngle;
     localStorage.setItem("savedZeroOffset", zeroOffset);
     resetTestState();
-    springAlert.className = "alert-box success";
-    springAlert.textContent = `✅ 현재 완전 펼침 위치(원시각 ${rawAngle.toFixed(1)}°)를 0.0° 영점으로 저장했습니다.`;
+    showAlert("success", `✅ 현재 완전 펼침 위치(원시각 ${rawAngle.toFixed(1)}°)를 0.0° 영점으로 저장했습니다.`);
   });
 
-  // 새 스프링 기준값 저장
-  document.getElementById("saveBaseBtn").addEventListener("click", () => {
-    baseSpringBendInput.value = currentAngle.toFixed(1);
-    const key = assistMode === "SWING" ? "savedBaseSpringBend_SWING" : "savedBaseSpringBend_STAND";
-    localStorage.setItem(key, currentAngle.toFixed(1));
-    modalBaseVal.textContent = currentAngle.toFixed(1);
-    springAlert.className = "alert-box success";
-    springAlert.textContent = `✅ [${assistMode === "SWING" ? "스윙보조모드" : "기립보조모드"}] 새 스프링의 무부하 각도(${currentAngle.toFixed(1)}°)를 정상 기준으로 저장했습니다.`;
-  });
+  function renderBaselineUI() {
+    const badge = document.getElementById("walkBaselineBadge");
+    if (baselineSpeed > 0) {
+      document.getElementById("baselineSpeedDisplay").textContent = `${baselineSpeed.toFixed(1)} °/s`;
+      document.getElementById("baselineTimeDisplay").textContent = `${baselineDuration.toFixed(2)} s`;
+      badge.textContent = `무보조 기준: ${baselineSpeed.toFixed(1)} °/s (${baselineDuration.toFixed(2)}s)`;
+      badge.style.color = "#60a5fa";
+      badge.style.borderColor = "#3b82f6";
+    } else {
+      document.getElementById("baselineSpeedDisplay").textContent = "미설정";
+      document.getElementById("baselineTimeDisplay").textContent = "-";
+      badge.textContent = "무보조 기준: 2번 탭에서 먼저 측정";
+      badge.style.color = "#94a3b8";
+      badge.style.borderColor = "#334155";
+    }
+  }
 
-  // 수동 무보조 기준 확정 버튼
   document.getElementById("saveBaselineSpeedBtn").addEventListener("click", () => {
     if (currentTestAvgSpeed <= 0) {
-      alert("먼저 시험 모드 측정을 시작해 무보조 속도를 측정해 주세요.");
+      alert("먼저 [시험 측정 시작]을 눌러 무보조 속도를 측정해 주세요.");
       return;
     }
     baselineSpeed = currentTestAvgSpeed;
@@ -672,39 +653,9 @@
     localStorage.setItem(speedKey, baselineSpeed);
     localStorage.setItem(durKey, baselineDuration);
     renderBaselineUI();
-
-    springAlert.className = "alert-box success";
-    springAlert.textContent = `✅ 무보조 기준 속도(${baselineSpeed.toFixed(1)} °/s)를 저장했습니다. 이제 스프링을 장착하고 보행 모드에서 비교해 보세요.`;
+    showAlert("success", `✅ 무보조 기준 속도(<strong>${baselineSpeed.toFixed(1)} °/s</strong>)가 확정되었습니다. 이제 <strong>3. 보조 보행분석</strong> 탭으로 이동하세요.`);
   });
 
-  // 시험 모드 / 보행 모드 탭 전환
-  const tabTest = document.getElementById("tabTest");
-  const tabWalk = document.getElementById("tabWalk");
-  const panelTest = document.getElementById("panelTest");
-  const panelWalk = document.getElementById("panelWalk");
-
-  tabTest.addEventListener("click", () => {
-    activeMode = "TEST";
-    tabTest.classList.add("active");
-    tabWalk.classList.remove("active");
-    panelTest.classList.remove("hidden");
-    panelWalk.classList.add("hidden");
-    document.getElementById("tensionDisplay").textContent = "0.0 N";
-    document.getElementById("tensionDisplay").style.color = "#94a3b8";
-    document.getElementById("supportRatioText").textContent = "권장 보조력 대비 0%";
-  });
-
-  tabWalk.addEventListener("click", () => {
-    activeMode = "WALK";
-    tabWalk.classList.add("active");
-    tabTest.classList.remove("active");
-    panelWalk.classList.remove("hidden");
-    panelTest.classList.add("hidden");
-    document.getElementById("tensionDisplay").style.color = "#34d399";
-    renderBaselineUI();
-  });
-
-  // 시험 모드 초기화 함수
   const testToggleBtn = document.getElementById("testToggleBtn");
   function resetTestState() {
     isTesting = false;
@@ -723,27 +674,18 @@
     document.getElementById("testStepDisplay").textContent = `0 / ${TEST_TARGET_STEPS}`;
     document.getElementById("testMaxAngle").textContent = "0.0°";
     document.getElementById("currentSpeedDisplay").textContent = "0.0 °/s";
-    document.getElementById("currentTimeDisplay").textContent = "소요 시간: 0.00 s";
+    document.getElementById("currentTimeDisplay").textContent = "현재 측정 1회 소요 시간: 0.00 s";
     drawChart();
   }
 
   testToggleBtn.addEventListener("click", () => {
-    if (!isTesting && testStepCount >= TEST_TARGET_STEPS) {
-      resetTestState();
-    }
+    if (!isTesting && testStepCount >= TEST_TARGET_STEPS) resetTestState();
     isTesting = !isTesting;
-    if (isTesting) {
-      testToggleBtn.textContent = "시험 일시정지";
-      testToggleBtn.className = "btn-danger";
-    } else {
-      testToggleBtn.textContent = "시험 측정 재개";
-      testToggleBtn.className = "btn-primary";
-    }
+    testToggleBtn.textContent = isTesting ? "시험 일시정지" : "시험 측정 재개";
+    testToggleBtn.className = isTesting ? "btn-danger" : "btn-primary";
   });
-
   document.getElementById("resetTestBtn").addEventListener("click", resetTestState);
 
-  // 보행 모드 시작/정지 및 초기화
   const walkToggleBtn = document.getElementById("walkToggleBtn");
   function resetWalkState() {
     isWalking = false;
@@ -784,10 +726,8 @@
         const m = String(Math.floor(walkSeconds / 60)).padStart(2, "0");
         const s = String(walkSeconds % 60).padStart(2, "0");
         document.getElementById("walkTimeDisplay").textContent = `${m}:${s}`;
-
         if (walkSeconds > 0) {
-          const avgPower = walkTotalSpringWork / walkSeconds;
-          document.getElementById("walkAvgPowerDisplay").textContent = `${avgPower.toFixed(2)} W`;
+          document.getElementById("walkAvgPowerDisplay").textContent = `${(walkTotalSpringWork / walkSeconds).toFixed(2)} W`;
         }
       }, 1000);
     } else {
@@ -796,10 +736,8 @@
       clearInterval(walkTimer);
     }
   });
-
   document.getElementById("walkResetBtn").addEventListener("click", resetWalkState);
 
-  // 실시간 데이터 처리 루프
   function processSensorAngle(newRaw) {
     rawAngle = newRaw;
     document.getElementById("rawAngleText").textContent = `${rawAngle.toFixed(1)}°`;
@@ -808,50 +746,40 @@
     if (diff > 180) diff -= 360;
     if (diff < -180) diff += 360;
     if (invertDirCheckbox.checked) diff = -diff;
-
     currentAngle = diff;
 
-    if (!startupCheckDone) {
-      startupCheckDone = true;
-      evaluateSpringCondition(currentAngle);
-    } else if (!startupModal.classList.contains("hidden")) {
-      evaluateSpringCondition(currentAngle);
-    }
+    const baseBend = parseFloat(baseSpringBendInput.value) || 0;
+    const isSwing = assistMode === "SWING";
+    const drift = isSwing ? (baseBend - currentAngle) : (currentAngle - baseBend);
+    document.getElementById("liveRestAngleDisplay").textContent = currentAngle.toFixed(1);
+    document.getElementById("liveDriftSub").textContent = `기준 대비 변형: ${drift >= 0 ? "+" : ""}${drift.toFixed(1)}°`;
 
     const effectiveFlex = Math.max(0, currentAngle);
     const k = parseFloat(springKInput.value) || 1.5;
     const targetN = updateTargetForce();
-    const isSwing = assistMode === "SWING";
 
     document.getElementById("angleDisplay").textContent = `${currentAngle.toFixed(1)}°`;
     document.getElementById("angleBar").style.width = `${Math.min(100, (effectiveFlex / 120) * 100)}%`;
 
-    if (activeMode === "TEST") {
-      currentTension = 0.0;
-      document.getElementById("tensionDisplay").textContent = "0.0 N";
-      document.getElementById("supportRatioText").textContent = "권장 보조력 대비 0%";
-    } else {
+    if (activeTab === "WALK") {
       currentTension = effectiveFlex * k;
       const ratio = Math.min(999, Math.round((currentTension / targetN) * 100));
       document.getElementById("tensionDisplay").textContent = `${currentTension.toFixed(1)} N`;
       document.getElementById("supportRatioText").textContent = `권장 보조력 대비 ${ratio}%`;
+    } else {
+      currentTension = 0.0;
     }
 
     if (effectiveFlex < 10) {
-      document.getElementById("phaseText").textContent = isSwing ? "완전 펼침 (스윙 충전)" : "완전 펼침 (기립 신전 완료)";
+      document.getElementById("phaseText").textContent = isSwing ? "완전 펼침 (스윙 충전)" : "완전 펼침 (신전 완료)";
     } else if (effectiveFlex < 45) {
       document.getElementById("phaseText").textContent = "보행 굴곡 구간";
     } else {
-      if (activeMode === "TEST") {
-        document.getElementById("phaseText").textContent = "고굴곡 구간 (무보조)";
-      } else {
-        document.getElementById("phaseText").textContent = isSwing ? "고굴곡 스윙 보조 중" : "고굴곡 기립 충전 중";
-      }
+      document.getElementById("phaseText").textContent = isSwing ? "고굴곡 스윙 보조 구간" : "고굴곡 기립 충전 구간";
     }
 
     const now = performance.now();
 
-    // 시험 모드 (무보조 기준 속도 측정 전용)
     if (isTesting) {
       if (effectiveFlex > testMaxAngle) testMaxAngle = effectiveFlex;
       document.getElementById("testMaxAngle").textContent = `${testMaxAngle.toFixed(1)}°`;
@@ -860,15 +788,12 @@
       if (angleHistory.length > 100) angleHistory.shift();
       drawChart();
 
-      if (testCycleState === "IDLE") {
-        if (effectiveFlex >= STEP_FLEX_THRESHOLD) {
-          testCycleState = "FLEXED";
-          testCyclePeak = effectiveFlex;
-        }
+      if (testCycleState === "IDLE" && effectiveFlex >= STEP_FLEX_THRESHOLD) {
+        testCycleState = "FLEXED";
+        testCyclePeak = effectiveFlex;
       } else if (testCycleState === "FLEXED") {
-        if (effectiveFlex > testCyclePeak) {
-          testCyclePeak = effectiveFlex;
-        } else if (effectiveFlex < testCyclePeak - 3.0) {
+        if (effectiveFlex > testCyclePeak) testCyclePeak = effectiveFlex;
+        else if (effectiveFlex < testCyclePeak - 3.0) {
           testCycleState = "EXTENDING";
           testExtStartTime = now;
           testExtStartAngle = effectiveFlex;
@@ -881,57 +806,45 @@
           const durationSec = (now - testExtStartTime) / 1000;
           const deltaDeg = testExtStartAngle - effectiveFlex;
           if (durationSec > 0.05 && deltaDeg > 10) {
-            const speed = deltaDeg / durationSec;
-            testSpeedRecords.push(speed);
+            testSpeedRecords.push(deltaDeg / durationSec);
             testDurationRecords.push(durationSec);
-
             currentTestAvgSpeed = testSpeedRecords.reduce((a, b) => a + b, 0) / testSpeedRecords.length;
             currentTestAvgDuration = testDurationRecords.reduce((a, b) => a + b, 0) / testDurationRecords.length;
-
             document.getElementById("currentSpeedDisplay").textContent = `${currentTestAvgSpeed.toFixed(1)} °/s`;
-            document.getElementById("currentTimeDisplay").textContent = `소요 시간: ${currentTestAvgDuration.toFixed(2)} s`;
+            document.getElementById("currentTimeDisplay").textContent = `현재 측정 1회 소요 시간: ${currentTestAvgDuration.toFixed(2)} s`;
           }
           testCycleState = "IDLE";
           testCyclePeak = 0;
         }
       }
 
-      if (testStepState === "EXTENDED") {
-        if (effectiveFlex >= STEP_FLEX_THRESHOLD) {
-          testStepState = "FLEXED";
-        }
-      } else if (testStepState === "FLEXED") {
-        if (effectiveFlex <= STEP_EXT_THRESHOLD) {
-          testStepCount++;
-          document.getElementById("testStepDisplay").textContent = `${testStepCount} / ${TEST_TARGET_STEPS}`;
-          testStepState = "EXTENDED";
+      if (testStepState === "EXTENDED" && effectiveFlex >= STEP_FLEX_THRESHOLD) {
+        testStepState = "FLEXED";
+      } else if (testStepState === "FLEXED" && effectiveFlex <= STEP_EXT_THRESHOLD) {
+        testStepCount++;
+        document.getElementById("testStepDisplay").textContent = `${testStepCount} / ${TEST_TARGET_STEPS}`;
+        testStepState = "EXTENDED";
 
-          if (testStepCount >= TEST_TARGET_STEPS) {
-            isTesting = false;
-            testToggleBtn.textContent = "시험 측정 시작";
-            testToggleBtn.className = "btn-primary";
+        if (testStepCount >= TEST_TARGET_STEPS) {
+          isTesting = false;
+          testToggleBtn.textContent = "시험 측정 시작";
+          testToggleBtn.className = "btn-primary";
 
-            if (currentTestAvgSpeed > 0) {
-              baselineSpeed = currentTestAvgSpeed;
-              baselineDuration = currentTestAvgDuration;
-              const speedKey = isSwing ? "savedBaselineSpeed_SWING" : "savedBaselineSpeed_STAND";
-              const durKey = isSwing ? "savedBaselineDuration_SWING" : "savedBaselineDuration_STAND";
-              localStorage.setItem(speedKey, baselineSpeed);
-              localStorage.setItem(durKey, baselineDuration);
-              renderBaselineUI();
-            }
-
-            springAlert.className = "alert-box success";
-            springAlert.innerHTML = `✅ <strong>측정이 완료되었습니다.</strong> 무보조 기준 속도(<strong>${baselineSpeed.toFixed(1)} °/s</strong>)가 저장되었습니다. 이제 스프링을 장착하고 <strong>보행 모드</strong>에서 비교해 보세요!`;
-            setTimeout(() => {
-              alert("측정이 완료되었습니다. 무보조 기준 속도가 자동 저장되었습니다.");
-            }, 50);
+          if (currentTestAvgSpeed > 0) {
+            baselineSpeed = currentTestAvgSpeed;
+            baselineDuration = currentTestAvgDuration;
+            const speedKey = isSwing ? "savedBaselineSpeed_SWING" : "savedBaselineSpeed_STAND";
+            const durKey = isSwing ? "savedBaselineDuration_SWING" : "savedBaselineDuration_STAND";
+            localStorage.setItem(speedKey, baselineSpeed);
+            localStorage.setItem(durKey, baselineDuration);
+            renderBaselineUI();
           }
+
+          showAlert("success", `✅ <strong>15걸음 무보조 기준 측정 완료!</strong> 기준 속도(<strong>${baselineSpeed.toFixed(1)} °/s</strong>)가 저장되었습니다. 이제 스프링을 장착하고 <strong>3. 보조 보행분석</strong> 탭으로 이동하세요.`);
         }
       }
     }
 
-    // 보행 모드 (스프링 장착 후 무보조 대비 효과 비교 & 일량/일률 분석)
     if (isWalking) {
       if (currentTension > walkMaxTension) {
         walkMaxTension = currentTension;
@@ -940,15 +853,12 @@
         document.getElementById("walkPeakTensionSub").textContent = `최대 장력: ${walkMaxTension.toFixed(1)} N`;
       }
 
-      if (walkCycleState === "IDLE") {
-        if (effectiveFlex >= STEP_FLEX_THRESHOLD) {
-          walkCycleState = "FLEXED";
-          walkCyclePeak = effectiveFlex;
-        }
+      if (walkCycleState === "IDLE" && effectiveFlex >= STEP_FLEX_THRESHOLD) {
+        walkCycleState = "FLEXED";
+        walkCyclePeak = effectiveFlex;
       } else if (walkCycleState === "FLEXED") {
-        if (effectiveFlex > walkCyclePeak) {
-          walkCyclePeak = effectiveFlex;
-        } else if (effectiveFlex < walkCyclePeak - 3.0) {
+        if (effectiveFlex > walkCyclePeak) walkCyclePeak = effectiveFlex;
+        else if (effectiveFlex < walkCyclePeak - 3.0) {
           walkCycleState = "EXTENDING";
           walkExtStartTime = now;
           walkExtStartAngle = effectiveFlex;
@@ -961,10 +871,8 @@
           const durationSec = (now - walkExtStartTime) / 1000;
           const deltaDeg = walkExtStartAngle - effectiveFlex;
           if (durationSec > 0.05 && deltaDeg > 10) {
-            const speed = deltaDeg / durationSec;
-            walkSpeedRecords.push(speed);
+            walkSpeedRecords.push(deltaDeg / durationSec);
             walkDurationRecords.push(durationSec);
-
             const avgWalkSpeed = walkSpeedRecords.reduce((a, b) => a + b, 0) / walkSpeedRecords.length;
             const avgWalkDuration = walkDurationRecords.reduce((a, b) => a + b, 0) / walkDurationRecords.length;
 
@@ -987,11 +895,9 @@
         }
       }
 
-      if (stepState === "EXTENDED") {
-        if (effectiveFlex >= STEP_FLEX_THRESHOLD) {
-          stepState = "FLEXED";
-          currentStepPeak = effectiveFlex;
-        }
+      if (stepState === "EXTENDED" && effectiveFlex >= STEP_FLEX_THRESHOLD) {
+        stepState = "FLEXED";
+        currentStepPeak = effectiveFlex;
       } else if (stepState === "FLEXED") {
         if (effectiveFlex > currentStepPeak) currentStepPeak = effectiveFlex;
         if (effectiveFlex <= STEP_EXT_THRESHOLD) {
@@ -1019,7 +925,6 @@
     }
   }
 
-  // 그래프 그리기
   function drawChart() {
     const canvas = document.getElementById("angleChart");
     const ctx = canvas.getContext("2d");
@@ -1050,11 +955,10 @@
     ctx.stroke();
   }
 
-  // HM-10 Web Bluetooth 연결
   async function connectBluetooth() {
     try {
       if (!navigator.bluetooth) {
-        alert("현재 브라우저가 블루투스를 지원하지 않습니다. 맥북 또는 안드로이드 Chrome 브라우저로 열어주세요.");
+        alert("현재 브라우저가 블루투스를 지원하지 않습니다. Chrome 브라우저를 사용해 주세요.");
         return;
       }
 
@@ -1067,7 +971,6 @@
       const service = await server.getPrimaryService(FULL_SERVICE_UUID);
       const characteristic = await service.getCharacteristic(FULL_CHAR_UUID);
 
-      startupCheckDone = false;
       await characteristic.startNotifications();
       characteristic.addEventListener("characteristicvaluechanged", (e) => {
         const chunk = new TextDecoder().decode(e.target.value);
@@ -1085,6 +988,9 @@
       badge.textContent = `연결됨 (${bleDevice.name || "HM-10"})`;
       badge.classList.add("connected");
 
+      const modeLabel = assistMode === "SWING" ? "스윙보조모드" : "기립보조모드";
+      showAlert("info", `🔵 블루투스가 연결되었습니다 (${modeLabel}). <strong>1. 세팅·스프링점검</strong> 탭에서 ${getModeCheckGuideSentence()} 스프링 상태를 확인하세요.`);
+
       bleDevice.addEventListener("gattserverdisconnected", () => {
         badge.textContent = "연결 끊김";
         badge.classList.remove("connected");
@@ -1096,7 +1002,7 @@
   }
 
   document.getElementById("connectBtn").addEventListener("click", connectBluetooth);
-  document.getElementById("modalConnectBtn").addEventListener("click", connectBluetooth);
+  applyAssistModeUI();
 </script>
 </body>
 </html>
